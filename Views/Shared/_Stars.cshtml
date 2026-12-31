@@ -1,0 +1,3 @@
+@model double
+@* 1 to 5 stars, with the number for screen readers *@
+<span class="nm-stars" role="img" aria-label="@Model.ToString("0.#") out of 5 stars">@for (var i = 1; i <= 5; i++) { <i class="bi @(Model >= i - .25 ? "bi-star-fill" : Model >= i - .75 ? "bi-star-half" : "bi-star")"></i> }</span>

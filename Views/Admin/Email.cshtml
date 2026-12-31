@@ -1,0 +1,55 @@
+@model AdminEmailViewModel
+@{ ViewData["Title"] = "Email"; }
+<p class="nm-back"><a class="nm-more back" asp-action="Index">Dashboard</a></p>
+<header class="nm-page-head"><h1>Email. <span>@(Model.IsConfigured ? $"Sent through {Model.Host}." : "Saved, not sent yet.")</span></h1></header>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="nm-panel">
+            <h2 class="h5">Last emails <span class="nm-h-note">since the shop started</span></h2>
+            @if (Model.Recent.Count == 0)
+            {
+                <p class="text-muted mb-0">No emails yet. The shop writes one when a customer signs up, pays or cancels, and when you change an order's status.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table nm-table align-middle mb-0">
+                        <tbody>
+                            @foreach (var e in Model.Recent)
+                            {
+                                <tr>
+                                    <td><a asp-action="EmailPreview" asp-route-id="@e.Id" target="_blank" rel="noopener">@e.Message.Subject</a>
+                                        <small class="text-muted d-block">@e.Message.To, @e.At.ToString("HH:mm:ss")</small></td>
+                                    <td><span class="badge @(e.Result == "Sent" ? "text-bg-success" : e.Result == "Failed" ? "text-bg-danger" : "text-bg-secondary")">@e.Result</span>
+                                        <small class="text-muted d-block">@e.Detail</small></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="nm-panel mb-4">
+            <h2 class="h5">Send a test email</h2>
+            <form method="post" asp-action="TestEmail">
+                <label class="form-label" for="to">Your email address</label>
+                <input class="form-control mb-3" id="to" name="to" type="email" required maxlength="120" autocomplete="email" />
+                <button class="btn nm-btn-primary w-100">Send test email</button>
+            </form>
+        </div>
+        <div class="nm-panel">
+            <h2 class="h5">Mail server</h2>
+            <p class="mb-1">Server: <code>@Model.Host:@Model.Port</code></p>
+            <p class="mb-0">Account:
+                @if (Model.IsConfigured) { <span class="badge text-bg-success">Set</span> }
+                else { <span class="badge text-bg-secondary">Not set</span> }
+            </p>
+            @if (!Model.IsConfigured)
+            {
+                <p class="small text-muted mt-2 mb-0">Until an account is set, every email is saved as a file in <code>@Model.OutboxFolder</code>. The README explains how to connect Gmail.</p>
+            }
+        </div>
+    </div>
+</div>

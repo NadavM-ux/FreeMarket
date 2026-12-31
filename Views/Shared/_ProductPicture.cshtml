@@ -1,0 +1,10 @@
+@model ProductPicture
+@* The real photo when there is one, otherwise the illustration, otherwise the address saved with the product.
+   nm-cut: a picture without background. nm-photo: a normal photo that fills its box. nm-drawing: this one has a 3D view (motion.js).
+   The name is empty when it is written next to the picture. *@
+@{
+    var photo = Images.Photo(Model.ImageUrl);
+    var drawing = photo == null ? Images.Cutout(Model.ImageUrl) : null;
+    var kind = drawing != null ? "nm-cut nm-drawing" : ProductImages.IsCut(photo) ? "nm-cut" : "nm-photo";
+}
+<img src="@(photo ?? drawing ?? Model.ImageUrl)" asp-append-version="true" alt="@Model.Alt" class="@kind" loading="@(Model.Lazy ? "lazy" : "eager")" />

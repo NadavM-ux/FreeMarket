@@ -1,0 +1,47 @@
+@model DiscountViewModel
+@{ ViewData["Title"] = "Set discount"; }
+<p class="nm-back"><a class="nm-more back" asp-action="Index">Products</a></p>
+<header class="nm-page-head"><h1>Discount. <span>@Model.ProductName</span></h1></header>
+<form method="post" asp-action="Discount" class="nm-panel" style="max-width:36rem" novalidate>
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <input type="hidden" asp-for="ProductId" />
+    <p>Regular price: <strong>@Model.Price.ToString("C")</strong>. A discount can last at most @Pricing.MaxDiscountDays days.</p>
+    <div class="mb-3">
+        <label asp-for="Percent" class="form-label"></label>
+        <input asp-for="Percent" class="form-control" type="number" min="1" max="90" id="discount-percent" data-price="@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+        <span asp-validation-for="Percent" class="nm-field-error"></span>
+        <div class="form-text">New price: <strong id="discount-preview">-</strong></div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Start" class="form-label"></label>
+            <input asp-for="Start" class="form-control" type="datetime-local" />
+            <span asp-validation-for="Start" class="nm-field-error"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="End" class="form-label"></label>
+            <input asp-for="End" class="form-control" type="datetime-local" />
+            <span asp-validation-for="End" class="nm-field-error"></span>
+        </div>
+    </div>
+    <button class="btn nm-btn-primary">Save discount</button>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Live preview of the discounted price (client side only - the server recalculates everything).
+        (() => {
+            const input = document.getElementById('discount-percent');
+            const out = document.getElementById('discount-preview');
+            const price = parseFloat(input.dataset.price);
+            const update = () => {
+                const pct = parseInt(input.value, 10);
+                out.textContent = pct >= 1 && pct <= 90
+                    ? '₪' + (Math.round(price * (100 - pct)) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                    : '-';
+            };
+            input.addEventListener('input', update);
+            update();
+        })();
+    </script>
+}

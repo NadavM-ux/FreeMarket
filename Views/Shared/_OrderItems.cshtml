@@ -1,0 +1,21 @@
+@model Order
+<div class="nm-order-items">
+    @foreach (var i in Model.Items)
+    {
+        <div class="nm-order-line">
+            <span class="nm-order-img">@if (i.Product != null) { <partial name="_ProductPicture" model="new ProductPicture(i.Product.ImageUrl)" /> }</span>
+            <div>
+                <strong>@i.ProductName</strong>
+                <small>@i.Quantity &times; @i.UnitPrice.ToString("C")
+                    @if (i.UnitPrice < i.OriginalUnitPrice) { <del>@i.OriginalUnitPrice.ToString("C")</del> }
+                </small>
+                @if (ViewContext.RouteData.Values["controller"] as string == "Orders" && Model.PaymentStatus == "Paid" && i.Product?.IsVisible == true)
+                {
+                    <a class="nm-more" asp-controller="Products" asp-action="Details" asp-route-id="@i.ProductId" asp-fragment="reviews">Write a review</a>
+                }
+            </div>
+            <span>@((i.UnitPrice * i.Quantity).ToString("C"))</span>
+        </div>
+    }
+    <div class="nm-order-total"><span>@(Model.PaymentStatus == "Refunded" ? "Total refunded" : "Total paid")</span><strong>@Model.Total.ToString("C")</strong></div>
+</div>

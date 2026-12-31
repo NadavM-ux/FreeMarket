@@ -1,0 +1,22 @@
+@model Category
+@{
+    var isEdit = Model.Id != 0;
+    ViewData["Title"] = isEdit ? "Edit category" : "New category";
+}
+<p class="nm-back"><a class="nm-more back" asp-action="Index">Categories</a></p>
+<header class="nm-page-head"><h1>@ViewData["Title"].</h1></header>
+<form method="post" asp-action="@(isEdit ? "Edit" : "Create")" asp-route-id="@(isEdit ? Model.Id : null)" class="nm-panel" style="max-width:36rem" novalidate>
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="nm-field-error"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="nm-field-error"></span>
+    </div>
+    <button class="btn nm-btn-primary">Save</button>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,166 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+    var payPal = Model.PaymentMethod == PaymentRequest.PayPal;
+    var total = Model.Summary.Total.ToString("C");
+}
+<header class="nm-page-head">
+    <h1>Checkout. <span>@total in total.</span></h1>
+</header>
+
+<div class="nm-checkout">
+    <form method="post" asp-action="Confirm" id="checkout-form" novalidate>
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger nm-summary-errors"></div>
+        @if (Model.RetryUrl != null)
+        {
+            <a class="btn nm-btn-primary mb-4" href="@Model.RetryUrl">Try again</a>
+        }
+
+        @* Idempotency key + what is being bought. Prices are NOT posted - the server recalculates them. *@
+        <input type="hidden" asp-for="CheckoutId" />
+        <input type="hidden" asp-for="Mode" />
+        <input type="hidden" asp-for="BuyNowProductId" />
+        <input type="hidden" asp-for="BuyNowQuantity" />
+        <input type="hidden" name="DisplayedTotal" value="@Model.Summary.Total.ToString(System.Globalization.CultureInfo.InvariantCulture)" />
+
+        <section class="nm-step">
+            <h2>Delivery address</h2>
+            <div class="mb-3">
+                <label asp-for="ShippingName" class="form-label"></label>
+                <input asp-for="ShippingName" class="form-control" autocomplete="name" />
+                <span asp-validation-for="ShippingName" class="nm-field-error"></span>
+            </div>
+            <div>
+                <label asp-for="ShippingAddress" class="form-label"></label>
+                <input asp-for="ShippingAddress" class="form-control" autocomplete="street-address" />
+                <span asp-validation-for="ShippingAddress" class="nm-field-error"></span>
+            </div>
+        </section>
+
+        <section class="nm-step">
+            <h2>Payment</h2>
+            <div class="nm-pay-options" role="radiogroup" aria-label="Payment method">
+                <label class="nm-pay-option">
+                    <input type="radio" name="PaymentMethod" value="Card" checked="@(!payPal)" />
+                    <i class="bi bi-credit-card"></i>
+                    <span><strong>Credit or debit card</strong><small>Visa, Mastercard, American Express</small></span>
+                </label>
+                <label class="nm-pay-option">
+                    <input type="radio" name="PaymentMethod" value="PayPal" checked="@payPal" />
+                    <i class="bi bi-paypal"></i>
+                    <span><strong>PayPal</strong><small>@(Model.UsesPayPalApi ? "PayPal Sandbox account" : "Demo wallet, no account needed")</small></span>
+                </label>
+            </div>
+
+            <span asp-validation-for="PaymentMethod" class="nm-field-error"></span>
+
+            <div id="pay-card" class="nm-pay-panel">
+                @* A picture of the card that follows the fields below (motion.js). It stays in the browser. *@
+                <div class="nm-paycard" id="pay-preview" aria-hidden="true">
+                    <div class="nm-paycard-lean">
+                        <div class="nm-paycard-turn">
+                            <div class="nm-paycard-side">
+                                <div class="nm-paycard-row"><span class="nm-paycard-chip"></span><strong class="js-brand"></strong></div>
+                                <div class="nm-paycard-number js-number">@for (int i = 0; i < 19; i++) {<span></span>}</div>
+                                <div class="nm-paycard-row"><span class="js-name">Name on card</span><span class="js-date">MM/YY</span></div>
+                            </div>
+                            <div class="nm-paycard-side back"><span class="nm-paycard-strip"></span><p>Security code <span class="js-cvv"></span></p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CardNumber" class="form-label"></label>
+                    <div class="nm-card-input">
+                        <input asp-for="CardNumber" class="form-control" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="off" />
+                        <span id="card-brand" aria-live="polite"></span>
+                    </div>
+                    <span asp-validation-for="CardNumber" class="nm-field-error"></span>
+                </div>
+                <div class="nm-two mb-3">
+                    <div>
+                        <label asp-for="Expiry" class="form-label"></label>
+                        <input asp-for="Expiry" class="form-control" placeholder="MM/YY" maxlength="5" inputmode="numeric" autocomplete="off" />
+                        <span asp-validation-for="Expiry" class="nm-field-error"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Cvv" class="form-label">Security code (CVV)</label>
+                        <input asp-for="Cvv" class="form-control" type="password" inputmode="numeric" maxlength="4" autocomplete="off" />
+                        <span asp-validation-for="Cvv" class="nm-field-error"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CardHolder" class="form-label"></label>
+                    <input asp-for="CardHolder" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="CardHolder" class="nm-field-error"></span>
+                </div>
+
+                <div class="nm-sandbox">
+                    <h3>Sandbox: test cards</h3>
+                    <p>Real cards do not work here. Choose a test card to fill in the form.</p>
+                    <div class="nm-test-cards">
+                        @foreach (var c in PaymentSimulator.TestCards)
+                        {
+                            <button type="button" class="js-test-card" data-number="@c.Number">
+                                <span>@c.Brand <code>@c.Number[^4..]</code></span>
+                                <small class="@(c.Approved ? "ok" : "no")">@c.Result</small>
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div id="pay-paypal" class="nm-pay-panel">
+                @if (Model.UsesPayPalApi)
+                {
+                    <p>You will continue to PayPal's sandbox website. Log in there with a sandbox buyer account, approve the payment, and you will come back here. It is play money only.</p>
+                }
+                else
+                {
+                    <p>You will continue to the built-in demo wallet, which works like PayPal's page: approve, decline or cancel, and you will come back here. No PayPal account and no real money.</p>
+                }
+            </div>
+        </section>
+
+        @if (Model.Summary.HasProblems)
+        {
+            <div class="alert alert-warning">
+                Some items cannot be bought right now (see the order summary).
+                @if (Model.Mode != "buynow") { <a asp-controller="Cart" asp-action="Index">Update your cart</a> }
+            </div>
+        }
+        <button type="submit" class="btn nm-btn-primary btn-lg w-100" id="confirm-payment" disabled="@Model.Summary.HasProblems"
+                data-card="Confirm Payment &middot; @total" data-paypal="Continue to PayPal &middot; @total">
+            @Html.Raw(payPal ? "Continue to PayPal" : "Confirm Payment") &middot; @total
+        </button>
+        <p class="nm-secure"><i class="bi bi-lock-fill"></i> Sent over HTTPS. Card details are checked once and never stored.</p>
+    </form>
+
+    <aside class="nm-order-sum">
+        <h2>Your order</h2>
+        @foreach (var l in Model.Summary.Lines)
+        {
+            <div class="nm-order-line">
+                <span class="nm-order-img"><partial name="_ProductPicture" model="new ProductPicture(l.ImageUrl)" /></span>
+                <div>
+                    <strong>@l.Name</strong>
+                    <small>@l.Quantity &times; @l.UnitPrice.ToString("C")
+                        @if (l.DiscountPercent != null) { <del>@l.OriginalUnitPrice.ToString("C")</del> }
+                    </small>
+                    @if (l.Problem != null) { <small class="nm-problem">@l.Problem</small> }
+                </div>
+                <span>@l.LineTotal.ToString("C")</span>
+            </div>
+        }
+        <dl>
+            <div><dt>Subtotal</dt><dd>@Model.Summary.Subtotal.ToString("C")</dd></div>
+            <div><dt>Discounts</dt><dd>-@Model.Summary.TotalDiscount.ToString("C")</dd></div>
+            <div><dt>Delivery</dt><dd>Free</dd></div>
+            <div class="total"><dt>Final total</dt><dd>@total</dd></div>
+        </dl>
+        <p>Prices and stock are checked again when you confirm.</p>
+    </aside>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/checkout.js" asp-append-version="true"></script>
+}

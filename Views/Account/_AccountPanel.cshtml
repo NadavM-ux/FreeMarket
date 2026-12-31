@@ -1,0 +1,25 @@
+@model bool
+@* The picture side of the login page (false) and the register page (true). The products are cut out of real photos. *@
+@{
+    var items = Model
+        ? new[] { ("asus-tuf-gaming-a16", "a"), ("galaxy-a37-5g", "b"), ("razer-viper-v3-pro", "c") }
+        : new[] { ("iphone-18-pro-max-burgundy", "a"), ("apple-watch-series-12", "b"), ("garmin-marq-golfer", "c") };
+}
+<aside class="nm-side @(Model ? "nm-side-new" : "")">
+    <img class="nm-side-light" src="~/images/light.webp" asp-append-version="true" alt="" />
+    <canvas data-ribbon="panel" aria-hidden="true"></canvas>
+    <div class="nm-side-text">
+        <h2>@(Model ? "One account for everything you buy" : "Pick up where you left off")</h2>
+        <ul>
+            <li><i class="bi bi-cart3"></i>@(Model ? "The cart you have now moves into your account" : "Your cart is the same on every device")</li>
+            <li><i class="bi bi-box-seam"></i>Every order and its status in one place</li>
+            <li><i class="bi bi-geo-alt"></i>Your address is filled in at checkout</li>
+        </ul>
+    </div>
+    <div class="nm-side-pics">
+        @foreach (var (name, place) in items)
+        {
+            <img class="@place" src="@($"/images/photos/cut/{name}.webp")" asp-append-version="true" width="1200" height="900" alt="" />
+        }
+    </div>
+</aside>

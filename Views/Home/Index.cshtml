@@ -1,0 +1,57 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Phones, laptops and gaming";
+    ViewData["FullWidth"] = true;
+    ViewData["Ribbon"] = true;      // the ribbon of light behind the page (js/ribbon.js)
+    // The biggest discount on a product that is in stock
+    var deal = Model.Products.Where(p => p.DiscountActive && p.InStock).OrderByDescending(p => p.DiscountPercent).ThenBy(p => p.Id).FirstOrDefault();
+    // The iPhone card in its two colours. Without both products in the shop it is left out.
+    var phones = new[] { "Burgundy", "Black" }.Select(c => Model.Products.FirstOrDefault(p => p.Name.StartsWith("Apple iPhone 18 Pro Max") && p.Name.EndsWith(c))).OfType<ProductCardViewModel>().ToArray();
+}
+@* The products in the banner are real photos, cut out and placed together (wwwroot/images/banner.webp) *@
+<section class="nm-banner">
+    <img class="nm-banner-light" src="~/images/light.webp" asp-append-version="true" width="2400" height="960" alt="" />
+    <div class="container">
+        <div>
+            <h1 aria-label="Great tech, fair prices">
+                <span class="nm-cross">Good<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 37C52 29 118 21 197 17C142 27 76 35 24 47C80 42 130 38 184 36" /></svg></span>
+                Great tech,<br />fair prices
+            </h1>
+            <ul>
+                <li><i class="bi bi-check2"></i>Free delivery on every order</li>
+                <li><i class="bi bi-check2"></i>Card or PayPal at checkout</li>
+                <li><i class="bi bi-check2"></i>An assistant that knows what is in stock</li>
+            </ul>
+            <div class="nm-banner-actions">
+                <a class="btn nm-btn-primary nm-banner-btn" href="#products">See all products</a>
+                <button type="button" class="btn nm-btn-line js-open-chat"><i class="bi bi-chat-dots"></i>Ask Nova</button>
+            </div>
+        </div>
+        <div class="nm-banner-pic">
+            <img src="~/images/banner.webp" asp-append-version="true" width="1660" height="960" alt="An ASUS gaming laptop, a lavender Samsung phone and an Apple Watch" fetchpriority="high" />
+            @if (deal != null)
+            {
+                <a class="nm-banner-deal" asp-controller="Products" asp-action="Details" asp-route-id="@deal.Id">
+                    <span class="nm-order-img"><partial name="_ProductPicture" model="new ProductPicture(deal.ImageUrl)" /></span>
+                    <span><strong>@deal.Name</strong>@deal.EffectivePrice.Shop()<del>@deal.Price.Shop()</del><b>Save @deal.DiscountPercent%</b></span>
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<partial name="_CategoryStrip" />
+@if (phones.Length == 2) { <partial name="_PhoneScene" model="phones" /> }
+
+<div class="container nm-page">
+    @if (Model.PickedForYou.Any())
+    {
+        <section class="nm-shelf nm-picked" id="picked">
+            <h2 class="nm-shelf-title">Picked for you <span>from your orders</span></h2>
+            <div class="nm-row">
+                @foreach (var p in Model.PickedForYou) { <partial name="_ProductCard" model="p" /> }
+            </div>
+        </section>
+    }
+    <partial name="_ProductList" model="Model" view-data='new ViewDataDictionary(ViewData) { ["Heading"] = "Our products", ["HeadingLevel"] = 2 }' />
+</div>

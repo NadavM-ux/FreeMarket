@@ -1,0 +1,61 @@
+@model RegisterViewModel
+@{ ViewData["Title"] = "Sign up"; }
+<div class="nm-account">
+    <partial name="_AccountPanel" model="true" />
+    <div class="nm-auth">
+        <nav class="nm-auth-tabs" aria-label="Account">
+            <a asp-action="Login">Log in</a>
+            <a asp-action="Register" aria-current="page">Create account</a>
+        </nav>
+        <h1>Create your account</h1>
+        <p>It takes a minute. Phone and address can wait.</p>
+        <form method="post" asp-action="Register" novalidate>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger nm-summary-errors"></div>
+            <div class="nm-field">
+                <label asp-for="FullName" class="form-label"></label>
+                <div class="nm-input"><i class="bi bi-person"></i><input asp-for="FullName" class="form-control" autocomplete="name" /></div>
+                <span asp-validation-for="FullName" class="nm-field-error"></span>
+            </div>
+            <div class="nm-field">
+                <label asp-for="Email" class="form-label"></label>
+                <div class="nm-input"><i class="bi bi-envelope"></i><input asp-for="Email" class="form-control" autocomplete="email" placeholder="name@example.com" /></div>
+                <span asp-validation-for="Email" class="nm-field-error"></span>
+            </div>
+            <div class="nm-two">
+                <div class="nm-field">
+                    <label asp-for="Password" class="form-label"></label>
+                    <div class="nm-input"><i class="bi bi-lock"></i><input asp-for="Password" class="form-control" autocomplete="new-password" aria-describedby="password-rules" /><button type="button" class="nm-peek" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></div>
+                    <span asp-validation-for="Password" class="nm-field-error"></span>
+                </div>
+                <div class="nm-field">
+                    <label asp-for="ConfirmPassword" class="form-label"></label>
+                    <div class="nm-input"><i class="bi bi-lock"></i><input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" /></div>
+                    <span asp-validation-for="ConfirmPassword" class="nm-field-error"></span>
+                </div>
+            </div>
+            <ul class="nm-rules" id="password-rules">
+                <li data-rule="length"><i class="bi bi-check2"></i>8 characters</li>
+                <li data-rule="letter"><i class="bi bi-check2"></i>A letter</li>
+                <li data-rule="digit"><i class="bi bi-check2"></i>A digit</li>
+            </ul>
+            <fieldset class="nm-optional">
+                <legend>For delivery <span>optional</span></legend>
+                <div class="nm-two">
+                    <div class="nm-field">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" autocomplete="tel" />
+                        <span asp-validation-for="Phone" class="nm-field-error"></span>
+                    </div>
+                    <div class="nm-field">
+                        <label asp-for="Address" class="form-label"></label>
+                        <input asp-for="Address" class="form-control" autocomplete="street-address" />
+                        <span asp-validation-for="Address" class="nm-field-error"></span>
+                    </div>
+                </div>
+            </fieldset>
+            <button type="submit" class="btn nm-btn-primary btn-lg w-100">Create account</button>
+        </form>
+        <p class="nm-auth-alt"><i class="bi bi-shield-lock"></i>Sent over HTTPS. Passwords are stored as a hash, never as text.</p>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/account.js" asp-append-version="true"></script> }

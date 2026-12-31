@@ -1,0 +1,16 @@
+@model PayPalDemoViewModel
+@{ ViewData["Title"] = "Demo wallet"; }
+@* Stands in for PayPal's website when no sandbox keys are configured. It never asks for a login or a password. *@
+<div class="nm-wallet">
+    <p class="nm-tag">Demo wallet: this is not PayPal's website</p>
+    <h1>Pay FreeMarket</h1>
+    <div class="nm-wallet-amount">@Model.Amount.ToString("C")</div>
+    <p>This page plays the role of PayPal, so the whole payment can be shown with no account and no internet. No real money moves.</p>
+    <form method="post" asp-action="PayPalDemo">
+        <input type="hidden" name="token" value="@Model.Token" />
+        <button class="btn nm-btn-primary btn-lg w-100" name="approve" value="true">Approve payment</button>
+        <button class="btn nm-btn-quiet btn-lg w-100" name="approve" value="false">Simulate a declined payment</button>
+    </form>
+    <a class="nm-more" href="@Model.CancelUrl">Cancel and return to the shop</a>
+    <small>Payment id @Model.Token</small>
+</div>

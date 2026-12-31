@@ -1,0 +1,129 @@
+@model ProductDetailsViewModel
+@{
+    var p = Model.Card;
+    ViewData["Title"] = p.Name;
+    var isAdmin = User.IsInRole(Role.Admin);
+    var canBuy = p.InStock && !isAdmin;
+    var photo = Images.Photo(p.ImageUrl, wide: true);
+    var drawing = Images.Cutout(p.ImageUrl);           // the illustration, which is also the first frame of the 3D view
+    var credit = Images.Info(p.ImageUrl).Author;       // whose photo it is
+}
+@{ ViewData["Strip"] = true; ViewData["Ribbon"] = true; }
+@* Slim bar that stays at the top while scrolling *@
+<div class="nm-localnav">
+    <div>
+        <strong>@p.Name</strong>
+        <nav>
+            <a href="#overview">Overview</a>
+            <a href="#specs">Specs</a>
+            <a href="#reviews">Reviews</a>
+            @if (canBuy) { <a class="btn nm-btn-primary btn-sm" asp-controller="Checkout" asp-action="BuyNow" asp-route-productId="@p.Id">Buy</a> }
+        </nav>
+    </div>
+</div>
+
+<div class="nm-product" id="overview">
+    <div class="nm-product-pic">
+        <div class="nm-product-img">
+            @if (photo != null) { <img src="@photo" asp-append-version="true" alt="@p.Name" class="@(ProductImages.IsCut(photo) ? "nm-cut" : "nm-photo")" /> }
+            @if (drawing != null) { <img src="@drawing" asp-append-version="true" alt="@p.Name" class="nm-cut nm-drawing" loading="@(photo == null ? "eager" : "lazy")" hidden="@(photo != null)" /> }
+        </div>
+        @if (photo == null) { <p class="nm-pic-note">Illustration. The real product may differ slightly.</p> }
+        else if (credit != "") { <p class="nm-pic-note">Photo: @credit. <a asp-controller="Home" asp-action="PhotoCredits">Photo credits</a></p> }
+    </div>
+
+    <div class="nm-product-info">
+        <p class="nm-card-cat"><a asp-action="Index" asp-route-categoryId="@p.CategoryId">@p.CategoryName</a></p>
+        <h1>@p.Name</h1>
+        @if (Model.Reviews.Reviews.Any())
+        {
+            <a class="nm-rating" href="#reviews"><partial name="_Stars" model="Model.Reviews.Average" /><span>@Model.Reviews.Average.ToString("0.0") (@Model.Reviews.Reviews.Count @(Model.Reviews.Reviews.Count == 1 ? "review" : "reviews"))</span></a>
+        }
+        <p class="nm-lead">@Model.Description</p>
+
+        <div class="nm-product-price"><partial name="_Price" model="p" /></div>
+        @if (p.DiscountActive && p.DiscountEnd != null)
+        {
+            <p class="nm-tag">Deal ends @p.DiscountEnd.Value.ToString("dddd, d MMMM, HH:mm").</p>
+        }
+
+        <div class="nm-stock @(p.InStock ? "in" : "out")">
+            @if (p.InStock)
+            {
+                <span>In stock: <strong>@p.StockQuantity</strong> @(p.StockQuantity == 1 ? "unit" : "units")</span>
+            }
+            else
+            {
+                <span>Out of stock</span>
+            }
+        </div>
+
+        @if (!p.InStock)
+        {
+            <button class="btn nm-btn-quiet btn-lg w-100 mt-4" disabled>Out of Stock</button>
+        }
+        else if (!isAdmin)
+        {
+            <div class="nm-buybox">
+                <div class="nm-buybox-qty">
+                    <label for="qty">Quantity</label>
+                    <input id="qty" type="number" class="form-control" value="1" min="1" max="@Math.Min(p.StockQuantity, CartService.MaxQuantityPerLine)" />
+                </div>
+                <form method="get" asp-controller="Checkout" asp-action="BuyNow" class="js-qty-form">
+                    <input type="hidden" name="productId" value="@p.Id" />
+                    <input type="hidden" name="quantity" value="1" class="js-qty-target" />
+                    <button class="btn nm-btn-primary btn-lg w-100" type="submit">Buy Now</button>
+                </form>
+                <form method="post" asp-controller="Cart" asp-action="Add" class="js-qty-form js-add-details">
+                    <input type="hidden" name="productId" value="@p.Id" />
+                    <input type="hidden" name="quantity" value="1" class="js-qty-target" />
+                    <input type="hidden" name="returnUrl" value="@Url.Action("Details", new { id = p.Id })" />
+                    <button class="btn nm-btn-quiet btn-lg w-100" type="submit">Add to Cart</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <a class="btn nm-btn-quiet btn-lg w-100 mt-4" asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@p.Id">Edit product</a>
+        }
+
+        <ul class="nm-promises">
+            <li><i class="bi bi-truck"></i><span><strong>Free delivery</strong>On every order</span></li>
+            <li><i class="bi bi-credit-card"></i><span><strong>Card or PayPal</strong>Sandbox payments over HTTPS</span></li>
+            <li><i class="bi bi-chat-dots"></i><span><strong>Questions</strong><button type="button" class="nm-more js-open-chat" data-question="Tell me more about the @p.Name. Is it a good choice?">Ask Nova about this product</button></span></li>
+        </ul>
+    </div>
+</div>
+
+@if (Model.Specs.Any())
+{
+    <section class="nm-specs" id="specs">
+        <h2 class="nm-shelf-title">Tech specs</h2>
+        <div class="nm-highlights">
+            @foreach (var s in Model.Specs.Take(4))
+            {
+                <div><strong>@s.Value</strong><span>@s.Key</span></div>
+            }
+        </div>
+        <table class="nm-spec-table">
+            <tbody>
+                @foreach (var s in Model.Specs)
+                {
+                    <tr><th scope="row">@s.Key</th><td>@s.Value</td></tr>
+                }
+            </tbody>
+        </table>
+    </section>
+}
+
+<partial name="_Reviews" model="Model.Reviews" />
+
+@if (Model.Related.Any())
+{
+    <section class="nm-shelf">
+        <h2 class="nm-shelf-title">More @p.CategoryName.ToLower()</h2>
+        <div class="nm-row">
+            @foreach (var r in Model.Related) { <partial name="_ProductCard" model="r" /> }
+        </div>
+    </section>
+}

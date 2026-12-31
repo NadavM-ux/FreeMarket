@@ -1,0 +1,15 @@
+@model OrderStatus
+@{ var steps = new[] { OrderStatus.Pending, OrderStatus.Processing, OrderStatus.Shipped, OrderStatus.Delivered }; }
+@if (Model == OrderStatus.Cancelled)
+{
+    <p class="nm-tracker-off">This order was cancelled and the payment was refunded.</p>
+}
+else
+{
+    <ol class="nm-tracker" aria-label="Order status: @Model">
+        @foreach (var s in steps)
+        {
+            <li class="@(s < Model ? "done" : s == Model ? "now" : "")"><span>@s</span></li>
+        }
+    </ol>
+}

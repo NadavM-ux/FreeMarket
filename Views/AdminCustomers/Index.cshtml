@@ -1,0 +1,28 @@
+@model List<CustomerRowViewModel>
+@{ ViewData["Title"] = "Customers"; }
+<div class="nm-page-head with-action">
+    <h1>Customers. <span>@Model.Count registered.</span></h1>
+    <form method="get" class="d-flex gap-2">
+        <input class="form-control form-control-sm" name="q" value="@ViewBag.Q" placeholder="Name or email" />
+        <button class="btn btn-sm nm-btn-quiet">Search</button>
+    </form>
+</div>
+<div class="table-responsive nm-panel">
+    <table class="table nm-table align-middle mb-0">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th class="text-center">Orders</th><th class="text-end">Spent</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@c.FullName</td>
+                    <td>@c.Email</td>
+                    <td>@(c.Phone ?? "-")</td>
+                    <td>@c.CreatedAt.ToString("dd/MM/yyyy")</td>
+                    <td class="text-center">@c.OrderCount</td>
+                    <td class="text-end">@c.TotalSpent.ToString("C")</td>
+                    <td class="text-end"><a class="btn btn-sm nm-btn-quiet" asp-action="Details" asp-route-id="@c.Id">Order history</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

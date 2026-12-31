@@ -1,0 +1,17 @@
+@model User
+@{ ViewData["Title"] = "Your profile"; }
+<header class="nm-page-head"><h1>Your profile. <span>@Model.FullName</span></h1></header>
+<div class="nm-receipt">
+    <dl class="nm-facts">
+        <div><dt>Name</dt><dd>@Model.FullName</dd></div>
+        <div><dt>Email</dt><dd>@Model.Email</dd></div>
+        <div><dt>Phone</dt><dd>@(Model.Phone ?? "Not set")</dd></div>
+        <div><dt>Address</dt><dd>@(Model.Address ?? "Not set")</dd></div>
+        <div><dt>Role</dt><dd>@Model.Role?.Name</dd></div>
+        <div><dt>Member since</dt><dd>@Model.CreatedAt.ToString("d MMM yyyy")</dd></div>
+    </dl>
+    @if (Model.Role?.Name == Role.Customer)
+    {
+        <div class="nm-receipt-actions"><a class="btn nm-btn-primary" asp-controller="Orders" asp-action="Index">View your orders</a></div>
+    }
+</div>

@@ -1,0 +1,22 @@
+@inject CatalogService Catalog
+@{
+    var query = Context.Request.Query;
+    var onStore = ViewContext.RouteData.Values["controller"]?.ToString() == "Products";
+    var current = onStore ? query["categoryId"].ToString() : "";
+    // The icon goes by the name of the category. A category that an admin adds gets the general one.
+    static string Icon(string name) => name.ToLowerInvariant() switch
+    {
+        "laptops" => "bi-laptop", "smartphones" => "bi-phone", "headphones" => "bi-headphones",
+        "smartwatches" => "bi-smartwatch", "tablets" => "bi-tablet", "accessories" => "bi-plug", "gaming" => "bi-controller",
+        _ => "bi-grid"
+    };
+}
+<nav class="nm-cats" aria-label="Categories">
+    <div class="container">
+        @foreach (var c in await Catalog.MenuCategoriesAsync())
+        {
+            <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id" aria-current="@(current == c.Id.ToString() ? "page" : null)"><i class="bi @Icon(c.Name)"></i>@c.Name</a>
+        }
+        <a asp-controller="Products" asp-action="Index" asp-route-onSaleOnly="true" aria-current="@(onStore && current == "" && query["onSaleOnly"] == "true" ? "page" : null)"><i class="bi bi-tag"></i>Deals</a>
+    </div>
+</nav>

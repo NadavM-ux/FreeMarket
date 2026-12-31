@@ -1,0 +1,30 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Categories";
+    var counts = (Dictionary<int, int>)ViewBag.Counts;
+}
+<header class="nm-page-head with-action">
+    <h1>Categories. <span>They make up the shop menu.</span></h1>
+    <a class="btn nm-btn-primary" asp-action="Create">New category</a>
+</header>
+<div class="table-responsive nm-panel">
+    <table class="table nm-table align-middle mb-0">
+        <thead><tr><th>Name</th><th>Description</th><th class="text-center">Products</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@c.Name</td>
+                    <td class="text-muted">@c.Description</td>
+                    <td class="text-center">@counts.GetValueOrDefault(c.Id)</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm nm-btn-quiet" asp-action="Edit" asp-route-id="@c.Id">Edit</a>
+                        <form method="post" asp-action="Delete" asp-route-id="@c.Id" class="d-inline" data-confirm="Delete the category &quot;@c.Name&quot;?">
+                            <button class="btn btn-sm nm-btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

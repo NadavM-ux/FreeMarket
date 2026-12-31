@@ -1,0 +1,101 @@
+@model ProductListViewModel
+@* Heading, number of products, filter, sort and the cards. Used by the home page and by the store. *@
+@{
+    var f = Model.Filter;
+    var heading = ViewData["Heading"] as string;
+    var sort = Model.SortOptions.FirstOrDefault(o => o.Selected && o.Value != "");
+    // The filters that are on, each with the link that takes it away
+    var active = new List<(string Text, string[] Keys)>();
+    if (!string.IsNullOrWhiteSpace(f.Q)) active.Add(($"\"{f.Q}\"", new[] { "q" }));
+    if (Model.Category != null) active.Add((Model.Category.Name, new[] { "categoryId" }));
+    if (f.MinPrice != null || f.MaxPrice != null)
+    {
+        active.Add((f.MaxPrice == null ? $"From ₪{f.MinPrice:N0}" : f.MinPrice == null ? $"Up to ₪{f.MaxPrice:N0}" : $"₪{f.MinPrice:N0} to ₪{f.MaxPrice:N0}", new[] { "minPrice", "maxPrice" }));
+    }
+    if (f.InStockOnly) active.Add(("In stock", new[] { "inStockOnly" }));
+    if (f.OnSaleOnly) active.Add(("On sale", new[] { "onSaleOnly" }));
+}
+<section class="nm-list" id="products">
+    <div class="nm-list-head">
+        <div class="nm-list-title">
+            @if (ViewData["HeadingLevel"] is 2) { <h2>@heading</h2> } else { <h1>@heading</h1> }
+            <span><span id="product-count">@Model.ProductCount</span> @(Model.ProductCount == 1 ? "product" : "products")</span>
+        </div>
+
+        <div class="dropdown">
+            <button type="button" class="btn nm-btn-line dropdown-toggle" id="filter-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><i class="bi bi-funnel"></i>Filter</button>
+            <form method="get" asp-controller="Products" asp-action="Index" class="dropdown-menu dropdown-menu-end nm-filter" id="filter-form">
+                <label class="form-label" for="categoryId">Category</label>
+                <select class="form-select" id="categoryId" name="categoryId">
+                    <option value="">All categories</option>
+                    @foreach (var c in Model.Categories)
+                    {
+                        <option value="@c.Value" selected="@c.Selected">@c.Text</option>
+                    }
+                </select>
+
+                <label class="form-label" for="minPrice">Price range (₪)</label>
+                <div class="d-flex gap-2">
+                    <input class="form-control" type="number" min="0" step="1" id="minPrice" name="minPrice" value="@f.MinPrice" placeholder="Min" aria-label="Minimum price" />
+                    <input class="form-control" type="number" min="0" step="1" name="maxPrice" value="@f.MaxPrice" placeholder="Max" aria-label="Maximum price" />
+                </div>
+
+                <div class="form-check form-switch mt-3">
+                    <input class="form-check-input" type="checkbox" role="switch" id="inStockOnly" name="inStockOnly" value="true" checked="@f.InStockOnly" />
+                    <label class="form-check-label" for="inStockOnly">In stock only</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="onSaleOnly" name="onSaleOnly" value="true" checked="@f.OnSaleOnly" />
+                    <label class="form-check-label" for="onSaleOnly">On sale</label>
+                </div>
+                @* the search words and the order stay as they are *@
+                @if (!string.IsNullOrEmpty(f.Q)) { <input type="hidden" name="q" value="@f.Q" /> }
+                @if (!string.IsNullOrEmpty(f.Sort)) { <input type="hidden" name="sort" value="@f.Sort" /> }
+                <button class="btn nm-btn-primary w-100 mt-3" type="submit">Show products</button>
+            </form>
+        </div>
+
+        <div class="dropdown">
+            <button type="button" class="btn nm-btn-line dropdown-toggle" id="sort-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-arrow-down-up"></i>@(sort?.Text ?? "Sort")</button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                @foreach (var o in Model.SortOptions)
+                {
+                    var query = f.Query("sort");
+                    if (o.Value != "") { query["sort"] = o.Value; }
+                    <li><a class="dropdown-item" asp-controller="Products" asp-action="Index" asp-all-route-data="query" aria-current="@(o.Selected ? "true" : null)">@o.Text</a></li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    @if (active.Any())
+    {
+        <div class="nm-chips">
+            @foreach (var (text, keys) in active)
+            {
+                <a asp-controller="Products" asp-action="Index" asp-all-route-data="f.Query(keys)" aria-label="Remove filter: @text">@text<i class="bi bi-x"></i></a>
+            }
+            @if (active.Count > 1) { <a class="nm-chips-all" asp-controller="Products" asp-action="Index">Clear all</a> }
+        </div>
+    }
+
+    @if (Model.FilterError != null)
+    {
+        <div class="alert alert-warning">@Model.FilterError The price filter was ignored.</div>
+    }
+
+    @if (!Model.Products.Any())
+    {
+        <div class="nm-empty">
+            <h2>No products match your search</h2>
+            <p>Try another word, clear a filter, or ask Nova.</p>
+            <button type="button" class="btn nm-btn-primary js-open-chat">Ask Nova</button>
+        </div>
+    }
+    else
+    {
+        <div class="nm-grid">
+            @foreach (var p in Model.Products) { <partial name="_ProductCard" model="p" /> }
+        </div>
+    }
+</section>

@@ -1,0 +1,10 @@
+@model ProductListViewModel
+@{
+    var f = Model.Filter;
+    var heading = !string.IsNullOrWhiteSpace(f.Q) ? $"Results for \"{f.Q}\"" : Model.Category?.Name ?? (f.OnSaleOnly ? "Deals" : "All products");
+    ViewData["Title"] = heading;
+    ViewData["Heading"] = heading;
+    ViewData["Ribbon"] = true;
+    ViewData["Strip"] = true;       // the category strip goes right under the header (_Layout.cshtml)
+}
+<partial name="_ProductList" model="Model" />

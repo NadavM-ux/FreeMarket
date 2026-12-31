@@ -1,0 +1,531 @@
+{
+  "categories": [
+    {
+      "name": "Laptops",
+      "description": "Ultrabooks, everyday notebooks and gaming laptops."
+    },
+    {
+      "name": "Smartphones",
+      "description": "The latest Android and iOS phones."
+    },
+    {
+      "name": "Headphones",
+      "description": "Wireless earbuds, noise-cancelling and studio headphones."
+    },
+    {
+      "name": "Smartwatches",
+      "description": "Smartwatches and fitness trackers."
+    },
+    {
+      "name": "Tablets",
+      "description": "Tablets for work, study and entertainment."
+    },
+    {
+      "name": "Accessories",
+      "description": "Chargers, screen protection, storage and more."
+    },
+    {
+      "name": "Gaming",
+      "description": "Gaming monitors, mice and routers."
+    }
+  ],
+  "products": [
+    {
+      "slug": "iphone-18-pro-max-burgundy",
+      "name": "Apple iPhone 18 Pro Max 256 GB Burgundy",
+      "category": "Smartphones",
+      "price": 5899,
+      "stock": 14,
+      "description": "The largest iPhone, in deep burgundy. A 6.9-inch display, the A20 Pro chip and a main camera with a variable aperture.",
+      "specs": "Chip: Apple A20 Pro\nStorage: 256 GB\nDisplay: 6.9\" Super Retina XDR OLED, up to 120 Hz\nMain camera: 48 MP Fusion, variable aperture\nBody: aluminium unibody\nPort: USB-C\nOS: iOS\nColor: Burgundy",
+      "image": "/images/photos/cut/iphone-18-pro-max-burgundy.webp"
+    },
+    {
+      "slug": "iphone-18-pro-max-black",
+      "name": "Apple iPhone 18 Pro Max 256 GB Black",
+      "category": "Smartphones",
+      "price": 5899,
+      "stock": 11,
+      "description": "The largest iPhone, in black. A 6.9-inch display, the A20 Pro chip and a main camera with a variable aperture.",
+      "specs": "Chip: Apple A20 Pro\nStorage: 256 GB\nDisplay: 6.9\" Super Retina XDR OLED, up to 120 Hz\nMain camera: 48 MP Fusion, variable aperture\nBody: aluminium unibody\nPort: USB-C\nOS: iOS\nColor: Black",
+      "image": "/images/photos/cut/iphone-18-pro-max-black.webp"
+    },
+    {
+      "slug": "galaxy-a37-5g",
+      "name": "Samsung Galaxy A37 5G",
+      "category": "Smartphones",
+      "price": 1600,
+      "stock": 18,
+      "description": "A mid-range Galaxy with a smooth 120 Hz AMOLED display, fast charging and water resistance. Shown in lavender.",
+      "specs": "Chip: Samsung Exynos 1480\nDisplay: 6.7\" Super AMOLED, 120 Hz\nBattery: 5,000 mAh\nCharging: 45 W wired (charger not included)\nProtection: IP68, Gorilla Glass Victus+\nNetwork: 5G\nColor: Lavender\nOS: Android",
+      "image": "/images/photos/cut/galaxy-a37-5g.webp",
+      "discount": 15
+    },
+    {
+      "slug": "galaxy-a17-5g",
+      "name": "Samsung Galaxy A17 5G",
+      "category": "Smartphones",
+      "price": 849,
+      "stock": 26,
+      "description": "An affordable 5G phone with a large AMOLED display and a battery that lasts the day. Comes in gray, blue or black.",
+      "specs": "Display: 6.7\" Super AMOLED, 90 Hz\nBattery: 5,000 mAh\nCharging: 25 W wired (charger not included)\nNetwork: 5G\nColors: Gray, Blue, Black\nOS: Android",
+      "image": "/images/photos/cut/galaxy-a17-5g.webp"
+    },
+    {
+      "slug": "asus-tuf-gaming-a16",
+      "name": "ASUS TUF Gaming A16 (2025) RTX 5060",
+      "category": "Laptops",
+      "price": 5990,
+      "stock": 7,
+      "description": "A tough 16-inch gaming laptop with GeForce RTX 5060 graphics, a full keyboard with number pad and a red backlight.",
+      "specs": "CPU: AMD Ryzen 7, 8 cores / 16 threads\nGPU: NVIDIA GeForce RTX 5060 Laptop\nRAM: 16 GB\nStorage: 1 TB SSD\nDisplay: 16\"\nKeyboard: backlit, with number pad\nOS: Windows 11",
+      "image": "/images/photos/cut/asus-tuf-gaming-a16.webp",
+      "discount": 10
+    },
+    {
+      "slug": "apple-watch-series-12",
+      "name": "Apple Watch Series 12 GPS 46 mm",
+      "category": "Smartwatches",
+      "price": 1799,
+      "stock": 12,
+      "description": "The larger Series 12 in light gold aluminium with a cream sport band. Tracks workouts, heart rate and activity.",
+      "specs": "Case: 46 mm aluminium, light gold\nChip: Apple S11\nBand: sport band, cream\nBattery: up to 24 hours, 38 hours in Low Power Mode\nSensors: heart rate, GPS\nOS: watchOS (needs an iPhone)",
+      "image": "/images/photos/cut/apple-watch-series-12.webp"
+    },
+    {
+      "slug": "garmin-marq-golfer",
+      "name": "Garmin MARQ Golfer (Gen 2)",
+      "category": "Smartwatches",
+      "price": 8490,
+      "stock": 3,
+      "description": "A titanium golf watch with a green ceramic bezel marked with holes 1 to 18, and a green strap.",
+      "specs": "Case: 46 mm grade 5 titanium\nBezel: ceramic with golf hole markings\nDisplay: AMOLED touchscreen, domed sapphire lens\nWater rating: 10 ATM\nGPS: yes\nWorks with: Android and iOS",
+      "image": "/images/photos/cut/garmin-marq-golfer.webp"
+    },
+    {
+      "slug": "rog-strix-oled-27",
+      "name": "ASUS ROG Strix OLED 27\" Gaming Monitor",
+      "category": "Gaming",
+      "price": 2990,
+      "stock": 6,
+      "description": "A 27-inch OLED gaming monitor with deep blacks, very fast response and a stand that adjusts in height.",
+      "specs": "Size: 27\" (26.5\" viewable)\nPanel: OLED\nResponse time: 0.03 ms (GTG)\nInputs: HDMI, DisplayPort\nStand: height adjustable",
+      "image": "/images/photos/cut/rog-strix-oled-27.webp"
+    },
+    {
+      "slug": "razer-viper-v3-pro",
+      "name": "Razer Viper V3 Pro Wireless Mouse",
+      "category": "Gaming",
+      "price": 650,
+      "stock": 16,
+      "description": "A very light wireless mouse for fast games: 54 grams, with a 35,000 DPI optical sensor.",
+      "specs": "Weight: 54 g\nSensor: Razer Focus Pro 35K Optical Gen-2\nPolling rate: up to 8,000 Hz\nConnection: wireless USB dongle, USB-C cable\nColor: Black",
+      "image": "/images/photos/cut/razer-viper-v3-pro.webp",
+      "discount": 12
+    },
+    {
+      "slug": "rog-rapture-gt-be19000ai",
+      "name": "ASUS ROG Rapture GT-BE19000AI Wi-Fi 7 Router",
+      "category": "Gaming",
+      "price": 3290,
+      "stock": 4,
+      "description": "A tri-band Wi-Fi 7 gaming router with eight antennas and 10-gigabit ports for a busy home network.",
+      "specs": "Wi-Fi: Wi-Fi 7, tri-band (2.4 / 5 / 6 GHz)\nSpeed: up to 19,000 Mbps in total\nAntennas: 8 external\nPorts: 2x 10G WAN/LAN, 4x 2.5G LAN, 1x SFP+, 1x USB 3.0",
+      "image": "/images/photos/cut/rog-rapture-gt-be19000ai.webp"
+    },
+    {
+      "slug": "apple-20w-usb-c-adapter",
+      "name": "Apple 20W USB-C Power Adapter",
+      "category": "Accessories",
+      "price": 95,
+      "stock": 40,
+      "description": "The compact wall charger from Apple. Charges an iPhone, iPad or AirPods. The cable is sold separately.",
+      "specs": "Power: 20 W\nPort: USB-C\nPlug: European, two pins\nColor: White\nCable: not included",
+      "image": "/images/photos/cut/apple-20w-usb-c-adapter.webp"
+    },
+    {
+      "slug": "apple-watch-ultra-glass",
+      "name": "Tempered Glass for Apple Watch Ultra 49 mm",
+      "category": "Accessories",
+      "price": 79,
+      "stock": 35,
+      "description": "Clear tempered glass that covers the display of an Apple Watch Ultra and protects it from scratches. The watch is not included.",
+      "specs": "Fits: Apple Watch Ultra 49 mm\nMaterial: tempered glass\nFinish: clear\nNot included: the watch",
+      "image": "/images/photos/cut/apple-watch-ultra-glass.webp"
+    },
+    {
+      "slug": "macbook-air-13-m3",
+      "name": "Apple MacBook Air 13\" M3",
+      "category": "Laptops",
+      "price": 5499,
+      "stock": 12,
+      "description": "Thin, silent and fanless laptop with Apple M3 chip and an all-day battery. Ideal for students and professionals.",
+      "specs": "CPU: Apple M3 8-core\nRAM: 16 GB\nStorage: 512 GB SSD\nDisplay: 13.6\" Liquid Retina 2560x1664\nBattery: up to 18 hours\nWeight: 1.24 kg\nOS: macOS",
+      "image": "macbook-air-13-m3.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "dell-xps-14",
+      "name": "Dell XPS 14",
+      "category": "Laptops",
+      "price": 7990,
+      "stock": 6,
+      "description": "Premium 14-inch laptop with an OLED display and powerful Intel Core Ultra processor for creators.",
+      "specs": "CPU: Intel Core Ultra 7 155H\nRAM: 32 GB\nStorage: 1 TB SSD\nDisplay: 14.5\" 3.2K OLED touch\nGPU: NVIDIA GeForce RTX 4050\nWeight: 1.68 kg\nOS: Windows 11 Pro",
+      "image": "dell-xps-14.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "lenovo-ideapad-slim-5",
+      "name": "Lenovo IdeaPad Slim 5 14",
+      "category": "Laptops",
+      "price": 3290,
+      "stock": 15,
+      "description": "Lightweight everyday laptop with a sharp 14-inch display and plenty of memory for multitasking.",
+      "specs": "CPU: AMD Ryzen 7 7730U\nRAM: 16 GB\nStorage: 512 GB SSD\nDisplay: 14\" WUXGA IPS 1920x1200\nBattery: up to 12 hours\nWeight: 1.46 kg\nOS: Windows 11 Home",
+      "image": "lenovo-ideapad-slim-5.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "acer-swift-go-14",
+      "name": "Acer Swift Go 14",
+      "category": "Laptops",
+      "price": 3190,
+      "stock": 9,
+      "description": "Compact laptop with a bright OLED screen, fast charging and a premium aluminium body.",
+      "specs": "CPU: Intel Core i5-13500H\nRAM: 16 GB\nStorage: 512 GB SSD\nDisplay: 14\" 2.8K OLED 90Hz\nBattery: up to 10 hours\nWeight: 1.30 kg\nOS: Windows 11 Home",
+      "image": "acer-swift-go-14.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "asus-vivobook-15",
+      "name": "ASUS Vivobook 15",
+      "category": "Laptops",
+      "price": 2290,
+      "stock": 20,
+      "description": "Affordable 15.6-inch laptop for study, browsing and office work.",
+      "specs": "CPU: Intel Core i5-1235U\nRAM: 8 GB\nStorage: 512 GB SSD\nDisplay: 15.6\" Full HD IPS\nBattery: up to 7 hours\nWeight: 1.70 kg\nOS: Windows 11 Home",
+      "image": "asus-vivobook-15.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "hp-pavilion-15",
+      "name": "HP Pavilion 15",
+      "category": "Laptops",
+      "price": 2790,
+      "stock": 7,
+      "description": "Reliable family laptop with a numeric keypad and Bang & Olufsen speakers.",
+      "specs": "CPU: AMD Ryzen 5 7530U\nRAM: 8 GB\nStorage: 512 GB SSD\nDisplay: 15.6\" Full HD IPS\nWeight: 1.75 kg\nOS: Windows 11 Home",
+      "image": "hp-pavilion-15.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "razer-blade-14",
+      "name": "Razer Blade 14",
+      "category": "Laptops",
+      "price": 10990,
+      "stock": 0,
+      "description": "High-end compact gaming laptop with a QHD+ 240Hz display and RTX graphics.",
+      "specs": "CPU: AMD Ryzen 9 8945HS\nRAM: 32 GB\nStorage: 1 TB SSD\nDisplay: 14\" QHD+ 240Hz\nGPU: NVIDIA GeForce RTX 4070\nWeight: 1.84 kg\nOS: Windows 11 Home",
+      "image": "razer-blade-14.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "surface-laptop-go-3",
+      "name": "Microsoft Surface Laptop Go 3",
+      "category": "Laptops",
+      "price": 3690,
+      "stock": 4,
+      "hidden": true,
+      "description": "Small and light Surface laptop with a touchscreen. (Hidden by the admin - not shown in the catalog or AI.)",
+      "specs": "CPU: Intel Core i5-1235U\nRAM: 16 GB\nStorage: 256 GB SSD\nDisplay: 12.4\" touch\nWeight: 1.13 kg\nOS: Windows 11 Home",
+      "image": "surface-laptop-go-3.jpg"
+    },
+    {
+      "slug": "iphone-16-pro",
+      "name": "Apple iPhone 16 Pro 256 GB",
+      "category": "Smartphones",
+      "price": 4890,
+      "stock": 10,
+      "description": "Apple's pro iPhone with a titanium design, A18 Pro chip and a 48 MP triple camera with 5x zoom.",
+      "specs": "Display: 6.3\" Super Retina XDR OLED 120Hz\nChip: Apple A18 Pro\nStorage: 256 GB\nMain camera: 48 MP\nZoom: 5x optical\nBattery: up to 27 hours video\n5G: Yes\nOS: iOS 18",
+      "image": "iphone-16-pro.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "iphone-15",
+      "name": "Apple iPhone 15 128 GB",
+      "category": "Smartphones",
+      "price": 3190,
+      "stock": 14,
+      "description": "Dynamic Island, a 48 MP main camera and USB-C in a durable aluminium design.",
+      "specs": "Display: 6.1\" Super Retina XDR OLED\nChip: Apple A16 Bionic\nStorage: 128 GB\nMain camera: 48 MP\n5G: Yes\nOS: iOS 18",
+      "image": "iphone-15.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "galaxy-s24-ultra",
+      "name": "Samsung Galaxy S24 Ultra 512 GB",
+      "category": "Smartphones",
+      "price": 5290,
+      "stock": 5,
+      "description": "Samsung's flagship with built-in S Pen, 200 MP camera and Galaxy AI features.",
+      "specs": "Display: 6.8\" Dynamic AMOLED 2X 120Hz\nChip: Snapdragon 8 Gen 3\nRAM: 12 GB\nStorage: 512 GB\nMain camera: 200 MP\nZoom: 5x optical\nBattery: 5000 mAh\n5G: Yes\nOS: Android 14",
+      "image": "galaxy-s24-ultra.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "galaxy-a55",
+      "name": "Samsung Galaxy A55 5G",
+      "category": "Smartphones",
+      "price": 1590,
+      "stock": 25,
+      "description": "Mid-range phone with a premium glass design, great battery life and IP67 water resistance.",
+      "specs": "Display: 6.6\" Super AMOLED 120Hz\nChip: Exynos 1480\nRAM: 8 GB\nStorage: 128 GB\nMain camera: 50 MP\nBattery: 5000 mAh\nWater resistance: IP67\n5G: Yes\nOS: Android 14",
+      "image": "galaxy-a55.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "pixel-9",
+      "name": "Google Pixel 9",
+      "category": "Smartphones",
+      "price": 3290,
+      "stock": 8,
+      "description": "Google's AI-first phone with the Tensor G4 chip and an outstanding camera.",
+      "specs": "Display: 6.3\" Actua OLED 120Hz\nChip: Google Tensor G4\nRAM: 12 GB\nStorage: 128 GB\nMain camera: 50 MP\nBattery: 4700 mAh\n5G: Yes\nOS: Android 14",
+      "image": "pixel-9.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "xiaomi-14t",
+      "name": "Xiaomi 14T",
+      "category": "Smartphones",
+      "price": 2190,
+      "stock": 11,
+      "description": "Leica-tuned cameras, a bright 144Hz screen and 67W fast charging.",
+      "specs": "Display: 6.67\" AMOLED 144Hz\nChip: MediaTek Dimensity 8300-Ultra\nRAM: 12 GB\nStorage: 256 GB\nMain camera: 50 MP Leica\nBattery: 5000 mAh\nCharging: 67W\n5G: Yes\nOS: Android 14",
+      "image": "xiaomi-14t.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "oneplus-12r",
+      "name": "OnePlus 12R",
+      "category": "Smartphones",
+      "price": 2290,
+      "stock": 0,
+      "description": "Fast performance and a huge battery at a mid-range price.",
+      "specs": "Display: 6.78\" LTPO AMOLED 120Hz\nChip: Snapdragon 8 Gen 2\nRAM: 16 GB\nStorage: 256 GB\nBattery: 5500 mAh\nCharging: 80W\n5G: Yes\nOS: Android 14",
+      "image": "oneplus-12r.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5",
+      "category": "Headphones",
+      "price": 1390,
+      "stock": 13,
+      "description": "Industry-leading noise-cancelling over-ear headphones with crystal-clear calls.",
+      "specs": "Type: Over-ear wireless\nNoise cancelling: Yes (active)\nBattery: up to 30 hours\nBluetooth: 5.2, multipoint\nWeight: 250 g\nCharging: USB-C, 3 min = 3 hours",
+      "image": "sony-wh-1000xm5.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "airpods-pro-2",
+      "name": "Apple AirPods Pro 2 (USB-C)",
+      "category": "Headphones",
+      "price": 949,
+      "stock": 30,
+      "description": "Active noise cancellation, Adaptive Audio and personalised spatial audio.",
+      "specs": "Type: In-ear true wireless\nNoise cancelling: Yes (active)\nBattery: up to 6 hours (30 with case)\nWater resistance: IP54\nCharging: USB-C, MagSafe",
+      "image": "airpods-pro-2.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "bose-qc-ultra",
+      "name": "Bose QuietComfort Ultra Headphones",
+      "category": "Headphones",
+      "price": 1690,
+      "stock": 6,
+      "description": "Premium comfort with world-class noise cancellation and immersive audio.",
+      "specs": "Type: Over-ear wireless\nNoise cancelling: Yes (active)\nBattery: up to 24 hours\nBluetooth: 5.3, multipoint\nWeight: 250 g",
+      "image": "bose-qc-ultra.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "galaxy-buds3-pro",
+      "name": "Samsung Galaxy Buds3 Pro",
+      "category": "Headphones",
+      "price": 849,
+      "stock": 12,
+      "description": "Hi-Fi sound with intelligent noise cancellation and a sleek blade design.",
+      "specs": "Type: In-ear true wireless\nNoise cancelling: Yes (active)\nBattery: up to 6 hours (26 with case)\nWater resistance: IP57\nCodec: Samsung Seamless Codec (24-bit)",
+      "image": "galaxy-buds3-pro.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "jbl-tune-770nc",
+      "name": "JBL Tune 770NC",
+      "category": "Headphones",
+      "price": 449,
+      "stock": 18,
+      "description": "Affordable wireless headphones with adaptive noise cancelling and JBL Pure Bass sound.",
+      "specs": "Type: Over-ear wireless\nNoise cancelling: Yes (adaptive)\nBattery: up to 70 hours\nBluetooth: 5.3\nWeight: 232 g",
+      "image": "jbl-tune-770nc.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "sennheiser-hd-560s",
+      "name": "Sennheiser HD 560S",
+      "category": "Headphones",
+      "price": 799,
+      "stock": 4,
+      "description": "Open-back wired reference headphones for accurate, natural sound.",
+      "specs": "Type: Over-ear wired, open-back\nNoise cancelling: No\nImpedance: 120 ohm\nCable: 3 m, 6.3 mm + 3.5 mm adapter\nWeight: 240 g",
+      "image": "sennheiser-hd-560s.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "apple-watch-series-10",
+      "name": "Apple Watch Series 10 GPS 42mm",
+      "category": "Smartwatches",
+      "price": 1899,
+      "stock": 9,
+      "description": "Thinnest Apple Watch ever with a bigger display, sleep apnea notifications and fast charging.",
+      "specs": "Display: Always-On Retina LTPO3\nCase size: 42 mm\nGPS: Yes\nHeart rate: Yes\nECG: Yes\nWater resistance: 50 m\nBattery: up to 18 hours\nCompatibility: iPhone only",
+      "image": "apple-watch-series-10.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "galaxy-watch7",
+      "name": "Samsung Galaxy Watch7 44mm",
+      "category": "Smartwatches",
+      "price": 1290,
+      "stock": 10,
+      "description": "Advanced health tracking with an energy score and Galaxy AI insights.",
+      "specs": "Display: 1.5\" Super AMOLED\nCase size: 44 mm\nGPS: Yes\nHeart rate: Yes\nECG: Yes\nWater resistance: 5ATM + IP68\nBattery: up to 40 hours\nCompatibility: Android",
+      "image": "galaxy-watch7.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "garmin-forerunner-265",
+      "name": "Garmin Forerunner 265",
+      "category": "Smartwatches",
+      "price": 1890,
+      "stock": 5,
+      "description": "Running smartwatch with an AMOLED display, training readiness and multi-band GPS.",
+      "specs": "Display: 1.3\" AMOLED\nGPS: Yes (multi-band)\nHeart rate: Yes\nWater resistance: 5ATM\nBattery: up to 13 days\nCompatibility: Android and iPhone",
+      "image": "garmin-forerunner-265.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "fitbit-charge-6",
+      "name": "Fitbit Charge 6",
+      "category": "Smartwatches",
+      "price": 649,
+      "stock": 22,
+      "description": "Slim fitness tracker with built-in GPS, heart-rate tracking and Google apps.",
+      "specs": "Display: AMOLED color touchscreen\nGPS: Yes\nHeart rate: Yes\nECG: Yes\nWater resistance: 50 m\nBattery: up to 7 days\nCompatibility: Android and iPhone",
+      "image": "fitbit-charge-6.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "ipad-air-11-m2",
+      "name": "Apple iPad Air 11\" M2 128 GB",
+      "category": "Tablets",
+      "price": 2690,
+      "stock": 8,
+      "description": "Powerful and colourful iPad Air with the M2 chip and support for Apple Pencil Pro.",
+      "specs": "Display: 11\" Liquid Retina\nChip: Apple M2\nStorage: 128 GB\nRAM: 8 GB\nCamera: 12 MP\nBattery: up to 10 hours\nOS: iPadOS",
+      "image": "ipad-air-11-m2.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "ipad-10th-gen",
+      "name": "Apple iPad (10th gen) 64 GB",
+      "category": "Tablets",
+      "price": 1590,
+      "stock": 16,
+      "description": "All-screen design with a 10.9-inch display, perfect for school and streaming.",
+      "specs": "Display: 10.9\" Liquid Retina\nChip: Apple A14 Bionic\nStorage: 64 GB\nCamera: 12 MP\nBattery: up to 10 hours\nOS: iPadOS",
+      "image": "ipad-10th-gen.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "galaxy-tab-s9-fe",
+      "name": "Samsung Galaxy Tab S9 FE",
+      "category": "Tablets",
+      "price": 1790,
+      "stock": 7,
+      "description": "Water-resistant Android tablet with an S Pen included in the box.",
+      "specs": "Display: 10.9\" TFT 90Hz\nChip: Exynos 1380\nRAM: 6 GB\nStorage: 128 GB\nWater resistance: IP68\nStylus: S Pen included\nOS: Android 14",
+      "image": "galaxy-tab-s9-fe.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "lenovo-tab-p12",
+      "name": "Lenovo Tab P12",
+      "category": "Tablets",
+      "price": 1390,
+      "stock": 6,
+      "description": "Large 12.7-inch 3K display tablet with quad JBL speakers - great for movies.",
+      "specs": "Display: 12.7\" 3K LTPS\nChip: MediaTek Dimensity 7050\nRAM: 8 GB\nStorage: 128 GB\nSpeakers: 4x JBL\nStylus: Lenovo Tab Pen Plus included\nOS: Android 13",
+      "image": "lenovo-tab-p12.jpg",
+      "hidden": true
+    },
+    {
+      "slug": "logitech-mx-master-3s",
+      "name": "Logitech MX Master 3S",
+      "category": "Accessories",
+      "price": 429,
+      "stock": 25,
+      "description": "Ergonomic wireless mouse with quiet clicks and an 8K DPI sensor that tracks on glass.",
+      "specs": "Type: Wireless mouse\nConnection: Bluetooth + Logi Bolt USB receiver\nSensor: 8000 DPI\nBattery: up to 70 days (USB-C)\nCompatibility: Windows, macOS, Linux",
+      "image": "logitech-mx-master-3s.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "keychron-k2",
+      "name": "Keychron K2 Wireless Mechanical Keyboard",
+      "category": "Accessories",
+      "price": 399,
+      "stock": 11,
+      "description": "Compact 75% mechanical keyboard with hot-swappable switches and RGB backlight.",
+      "specs": "Type: Mechanical keyboard, 75% layout\nConnection: Bluetooth 5.1 + USB-C\nSwitches: Gateron Brown (hot-swappable)\nBacklight: RGB\nBattery: 4000 mAh",
+      "image": "keychron-k2.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "anker-737-powerbank",
+      "name": "Anker 737 Power Bank 24,000 mAh",
+      "category": "Accessories",
+      "price": 549,
+      "stock": 14,
+      "description": "High-capacity power bank with 140W output that can charge a laptop.",
+      "specs": "Capacity: 24000 mAh\nMax output: 140W\nPorts: 2x USB-C, 1x USB-A\nDisplay: Smart digital display\nWeight: 630 g",
+      "image": "anker-737-powerbank.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "samsung-t7-ssd-1tb",
+      "name": "Samsung T7 Portable SSD 1 TB",
+      "category": "Accessories",
+      "price": 479,
+      "stock": 3,
+      "description": "Pocket-sized external SSD with transfer speeds up to 1,050 MB/s.",
+      "specs": "Capacity: 1 TB\nInterface: USB 3.2 Gen 2 (USB-C)\nRead speed: up to 1050 MB/s\nWrite speed: up to 1000 MB/s\nWeight: 58 g",
+      "image": "samsung-t7-ssd-1tb.jpg",
+      "hidden": false
+    },
+    {
+      "slug": "apple-magsafe-charger",
+      "name": "Apple MagSafe Charger (1 m)",
+      "category": "Accessories",
+      "price": 179,
+      "stock": 40,
+      "description": "Magnetic wireless charger for iPhone and AirPods, up to 25W with a compatible adapter.",
+      "specs": "Type: Wireless magnetic charger\nMax power: 25W\nCable length: 1 m\nConnector: USB-C\nCompatibility: iPhone 12 and later, AirPods",
+      "image": "apple-magsafe-charger.jpg",
+      "hidden": true
+    }
+  ]
+}

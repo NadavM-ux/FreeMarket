@@ -1,0 +1,15 @@
+@model ProductCardViewModel[]
+@* The iPhone in its two colours, with the ribbon of light around it. One still picture with a transparent background (images/iphones.webp),
+   so it works in the light and the dark look. Shown only when both products are in the shop (Index.cshtml). *@
+<section class="container" aria-labelledby="scene-title">
+    <div class="nm-scene">
+        <h2 id="scene-title">iPhone 18 Pro Max</h2>
+        <div class="nm-scene-pic"><img src="~/images/iphones.webp" asp-append-version="true" width="2640" height="856" alt="The burgundy iPhone with the black one half behind it" /></div>
+        <div class="nm-scene-buy">
+            @foreach (var (p, color) in Model.Zip(new[] { "Burgundy", "Black" }))
+            {
+                <p><strong>@color</strong><span>@p.EffectivePrice.Shop()</span><a class="btn nm-btn-primary" asp-controller="Products" asp-action="Details" asp-route-id="@p.Id" aria-label="See the iPhone in @color.ToLowerInvariant()">See it</a></p>
+            }
+        </div>
+    </div>
+</section>

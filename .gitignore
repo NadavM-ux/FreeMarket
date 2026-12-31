@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
+appsettings.*.local.json
+
+# Saved emails (real customer addresses) and local secrets: never upload
+App_Data/
+secrets.json
+.env

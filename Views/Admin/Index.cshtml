@@ -1,0 +1,86 @@
+@model AdminDashboardViewModel
+@inject Microsoft.Extensions.Options.IOptionsSnapshot<SmtpOptions> Smtp
+@{ ViewData["Title"] = "Admin dashboard"; }
+<header class="nm-page-head with-action">
+    <h1>Dashboard. <span>@Model.PendingOrders @(Model.PendingOrders == 1 ? "order is" : "orders are") waiting.</span></h1>
+</header>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><a class="nm-kpi" asp-controller="AdminProducts" asp-action="Index" asp-route-show="visible"><span>@Model.VisibleProducts</span>Visible products</a></div>
+    <div class="col-6 col-lg-3"><a class="nm-kpi" asp-controller="AdminProducts" asp-action="Index" asp-route-show="hidden"><span>@Model.HiddenProducts</span>Hidden products</a></div>
+    <div class="col-6 col-lg-3"><a class="nm-kpi" asp-controller="AdminCustomers" asp-action="Index"><span>@Model.Customers</span>Customers</a></div>
+    <div class="col-6 col-lg-3"><a class="nm-kpi" asp-controller="AdminOrders" asp-action="Index"><span>@Model.Orders</span>Orders</a></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="nm-panel">
+            <h2 class="h5">Low stock <span class="nm-h-note">5 units or fewer, @Model.OutOfStock out of stock</span></h2>
+            <table class="table nm-table align-middle mb-0">
+                <tbody>
+                    @foreach (var p in Model.LowStock)
+                    {
+                        <tr>
+                            <td>@p.Name <small class="text-muted d-block">@p.Category?.Name</small></td>
+                            <td class="text-center"><span class="badge @(p.StockQuantity == 0 ? "text-bg-danger" : "text-bg-warning")">@p.StockQuantity</span></td>
+                            <td class="text-end">
+                                <form method="post" asp-controller="AdminProducts" asp-action="Restock" class="d-inline-flex gap-1">
+                                    <input type="hidden" name="ProductId" value="@p.Id" />
+                                    <input type="number" name="Amount" min="1" max="10000" value="10" class="form-control form-control-sm" style="width:4rem" aria-label="Units" />
+                                    <button class="btn btn-sm nm-btn-quiet">Restock</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="nm-panel mb-4">
+            <h2 class="h5">Revenue <span class="nm-h-note">paid orders</span></h2>
+            <div class="nm-big">@Model.Revenue.ToString("C")</div>
+            <p class="small text-muted mb-0">@Model.CardOrders by card, @Model.PayPalOrders by PayPal (all orders)</p>
+        </div>
+        <div class="nm-panel mb-4">
+            <h2 class="h5">Payments</h2>
+            <p class="mb-1">Card sandbox: <span class="badge text-bg-success">Ready</span></p>
+            <p class="mb-3">PayPal:
+                @if (Model.UsesPayPalApi) { <span class="badge text-bg-success">PayPal Sandbox API</span> }
+                else { <span class="badge text-bg-secondary">Demo wallet (no keys)</span> }
+            </p>
+            <form method="post" asp-action="TestPayPal">
+                <button class="btn nm-btn-quiet w-100">Test PayPal connection</button>
+            </form>
+        </div>
+        <div class="nm-panel mb-4">
+            <h2 class="h5">Email</h2>
+            <p class="mb-3">SMTP account:
+                @if (Smtp.Value.IsConfigured) { <span class="badge text-bg-success">Set</span> }
+                else { <span class="badge text-bg-secondary">Not set, emails are saved</span> }
+            </p>
+            <a class="btn nm-btn-quiet w-100" asp-action="Email">Emails and test</a>
+        </div>
+        <div class="nm-panel">
+            <h2 class="h5">AI assistant</h2>
+            <p class="mb-1">Models, in the order they are tried: <code>@Model.AiModel</code></p>
+            <p class="mb-2">API key configured:
+                @if (Model.AiConfigured) { <span class="badge text-bg-success">Yes</span> }
+                else { <span class="badge text-bg-danger">No, set Ai:ApiKey</span> }
+            </p>
+            <p class="mb-3">Failure simulation:
+                @if (Model.AiFailureSimulated) { <span class="badge text-bg-danger">On</span> }
+                else { <span class="badge text-bg-secondary">Off</span> }
+            </p>
+            <form method="post" asp-action="ToggleAiFailure">
+                <button class="btn @(Model.AiFailureSimulated ? "nm-btn-primary" : "nm-btn-danger") w-100">
+                    @(Model.AiFailureSimulated ? "Restore AI service" : "Simulate AI failure")
+                </button>
+            </form>
+            <p class="small text-muted mt-2 mb-3">Use this during the defense to show that the chat reports an error while the shop keeps working.</p>
+            <form method="post" asp-action="TestAi">
+                <button class="btn nm-btn-quiet w-100">Test AI connection</button>
+            </form>
+            <p class="small text-muted mt-2 mb-0">Sends one real question from the server to the AI provider and shows the answer or the exact error.</p>
+        </div>
+    </div>
+</div>

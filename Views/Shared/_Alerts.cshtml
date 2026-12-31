@@ -1,0 +1,18 @@
+@{
+    var map = new (string key, string css, string icon)[]
+    {
+        ("Success", "success", "check-circle"),
+        ("Error", "danger", "exclamation-triangle"),
+        ("Info", "info", "info-circle")
+    };
+}
+@foreach (var (key, css, icon) in map)
+{
+    if (TempData[key] is string msg)
+    {
+        <div class="alert alert-@css alert-dismissible fade show nm-alert" role="alert">
+            <i class="bi bi-@icon"></i> <span>@msg</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+}

@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="nm-empty">
+    <div class="nm-empty-code">500</div>
+    <h1>The page could not be loaded</h1>
+    <p>Try again, or go back to the shop.</p>
+    <p class="small">Request id: @ViewBag.RequestId</p>
+    <a class="btn nm-btn-primary" asp-controller="Home" asp-action="Index">Back to the shop</a>
+</div>

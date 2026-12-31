@@ -1,0 +1,157 @@
+@inject CartService CartService
+@inject CatalogService Catalog
+@{
+    var isAdmin = User.IsInRole(Role.Admin);
+    var isCustomer = User.IsInRole(Role.Customer);
+    var cartCount = isAdmin ? 0 : await CartService.CountAsync();
+    var menuCategories = await Catalog.MenuCategoriesAsync();
+    // Pages that draw their own full-width sections (the home page) set ViewData["FullWidth"].
+    var fullWidth = ViewData["FullWidth"] is true;
+}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - FreeMarket</title>
+    <link rel="icon" href="~/favicon.svg" asp-append-version="true" type="image/svg+xml" />
+    @* Every style, font and script is served by this site (wwwroot/lib), so the shop works with no internet. *@
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/fonts/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="~/js/pages.js" asp-append-version="true"></script>
+</head>
+<body>
+    @* Anti-forgery token used by JavaScript fetch() calls (sent in the RequestVerificationToken header) *@
+    <form id="af-token" class="d-none">@Html.AntiForgeryToken()</form>
+
+    @if (ViewData["Ribbon"] is true) { <canvas class="nm-ribbon" data-ribbon="page" aria-hidden="true"></canvas> }
+
+    <header class="nm-nav" id="site-nav">
+        <div class="nm-nav-bar">
+            <a class="nm-brand" asp-controller="Home" asp-action="Index"><partial name="_Logo" />FreeMarket</a>
+
+            <form class="nm-search" method="get" asp-controller="Products" asp-action="Index" role="search">
+                <button type="submit" aria-label="Search"><i class="bi bi-search"></i></button>
+                <input type="search" name="q" placeholder="Search products" value="@Context.Request.Query["q"]" aria-label="Search products" maxlength="100" autocomplete="off" />
+            </form>
+
+            <div class="nm-nav-tools">
+                @* Light or dark look. The choice is saved in the browser (js/pages.js). *@
+                <button type="button" id="theme-toggle" aria-label="Dark look" title="Light or dark look"><i class="bi bi-sun"></i><i class="bi bi-moon-stars"></i></button>
+                @if (isAdmin)
+                {
+                    <div class="dropdown" id="admin-menu">
+                        <button type="button" data-bs-toggle="dropdown" aria-label="Admin menu" title="Admin"><i class="bi bi-gear"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Dashboard</a></li>
+                            <li><a class="dropdown-item" asp-controller="AdminProducts" asp-action="Index">Products</a></li>
+                            <li><a class="dropdown-item" asp-controller="AdminCategories" asp-action="Index">Categories</a></li>
+                            <li><a class="dropdown-item" asp-controller="AdminOrders" asp-action="Index">Orders</a></li>
+                            <li><a class="dropdown-item" asp-controller="AdminCustomers" asp-action="Index">Customers</a></li>
+                            <li><a class="dropdown-item" asp-controller="Admin" asp-action="Email">Email</a></li>
+                        </ul>
+                    </div>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="dropdown">
+                        <button type="button" data-bs-toggle="dropdown" aria-label="Account of @User.Identity.Name"><i class="bi bi-person-check"></i></button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li class="nm-menu-name">@User.Identity.Name<small>@(isAdmin ? "Administrator" : "Customer")</small></li>
+                            @if (isCustomer)
+                            {
+                                <li><a class="dropdown-item" asp-controller="Orders" asp-action="Index">Your orders</a></li>
+                            }
+                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Your profile</a></li>
+                            <li>
+                                <form method="post" asp-controller="Account" asp-action="Logout">
+                                    <button type="submit" class="dropdown-item">Log out</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" aria-label="Log in" title="Log in"><i class="bi bi-person"></i></a>
+                }
+                @if (!isAdmin)
+                {
+                    <a asp-controller="Cart" asp-action="Index" aria-label="Shopping cart" title="Cart" class="nm-bag">
+                        <i class="bi bi-cart3"></i><span class="nm-cart-badge" id="cart-count" data-count="@cartCount">@cartCount</span>
+                    </a>
+                }
+            </div>
+        </div>
+    </header>
+
+    @if (ViewData["Strip"] is true) { <partial name="_CategoryStrip" /> }
+
+    @if (fullWidth)
+    {
+        <main>
+            <div class="container nm-alerts-float"><partial name="_Alerts" /></div>
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <main class="container nm-page">
+            <partial name="_Alerts" />
+            @RenderBody()
+        </main>
+    }
+
+    <footer class="nm-footer">
+        <div class="container">
+            <p>Payments run in a sandbox: test cards and PayPal play money only. No real card is ever charged or stored. Free delivery on every order.</p>
+            <div class="nm-footer-cols">
+                <div>
+                    <h2>Shop</h2>
+                    @foreach (var c in menuCategories)
+                    {
+                        <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@c.Id">@c.Name</a>
+                    }
+                </div>
+                <div>
+                    <h2>Discover</h2>
+                    <a asp-controller="Products" asp-action="Index" asp-route-onSaleOnly="true">Deals</a>
+                    <a asp-controller="Products" asp-action="Index" asp-route-sort="popular">Best sellers</a>
+                    <a asp-controller="Products" asp-action="Index" asp-route-sort="newest">Newest</a>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Account" asp-action="Profile">Your profile</a>
+                        if (isCustomer) { <a asp-controller="Orders" asp-action="Index">Your orders</a> }
+                        if (isAdmin) { <a asp-controller="Admin" asp-action="Index">Admin dashboard</a> }
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login">Log in</a>
+                        <a asp-controller="Account" asp-action="Register">Create an account</a>
+                    }
+                    @if (!isAdmin) { <a asp-controller="Cart" asp-action="Index">Your cart</a> }
+                </div>
+                <div>
+                    <h2>Help</h2>
+                    <button type="button" class="js-open-chat">Ask Nova</button>
+                </div>
+            </div>
+            <p class="nm-footer-legal">&copy; 2027 FreeMarket. A student project for Introduction to Computer Communications. Product photos belong to their makers (<a asp-controller="Home" asp-action="PhotoCredits">photo credits</a>).</p>
+        </div>
+    </footer>
+
+    <partial name="_ChatWidget" />
+
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/motion.js" asp-append-version="true"></script>
+    <script src="~/js/ribbon.js" asp-append-version="true"></script>
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

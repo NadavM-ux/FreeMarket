@@ -1,0 +1,9 @@
+@{
+    ViewData["Title"] = $"Error {ViewBag.Code}";
+}
+<div class="nm-empty">
+    <div class="nm-empty-code">@ViewBag.Code</div>
+    <h1>@ViewBag.Message</h1>
+    <p>Try the store, or search for what you need.</p>
+    <a class="btn nm-btn-primary" asp-controller="Home" asp-action="Index">Back to the shop</a>
+</div>

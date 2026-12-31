@@ -1,0 +1,59 @@
+@model ReviewsViewModel
+@* Reviews by purchasers. Everyone reads them; only a customer who bought the product gets the form. *@
+@{
+    var rating = TempData["ReviewRating"] as int? ?? Model.Input.Rating;
+    var comment = TempData["ReviewDraft"] as string ?? Model.Input.Comment;
+}
+<section class="nm-shelf nm-reviews" id="reviews">
+    <h2 class="nm-shelf-title">Reviews
+        @if (Model.Reviews.Any()) { <span>@Model.Average.ToString("0.0") out of 5, from @Model.Reviews.Count @(Model.Reviews.Count == 1 ? "buyer" : "buyers")</span> }
+    </h2>
+    @if (TempData["ReviewSaved"] is string saved) { <div class="alert alert-success" role="status">@saved</div> }
+    @if (TempData["ReviewError"] is string error) { <div class="alert alert-danger" role="alert">@error</div> }
+
+    <div class="nm-reviews-cols">
+        <div>
+            @foreach (var r in Model.Reviews)
+            {
+                <article class="nm-review">
+                    <header><partial name="_Stars" model="(double)r.Rating" /><strong>@r.Author</strong><time datetime="@r.CreatedAt.ToString("yyyy-MM-dd")">@r.CreatedAt.ToString("d MMM yyyy")</time></header>
+                    @if (r.Comment != "") { <p dir="auto">@r.Comment</p> }
+                    @if (r.IsMine || User.IsInRole(Role.Admin))
+                    {
+                        <form method="post" asp-controller="Reviews" asp-action="Delete" data-confirm="Delete this review?">
+                            <input type="hidden" name="id" value="@r.Id" /><input type="hidden" name="productId" value="@Model.ProductId" />
+                            <button type="submit" class="nm-more">Delete@(r.IsMine ? " my review" : "")</button>
+                        </form>
+                    }
+                </article>
+            }
+            @if (!Model.Reviews.Any()) { <p class="nm-reviews-none">No reviews yet.</p> }
+        </div>
+
+        @if (Model.CanReview)
+        {
+            <form method="post" asp-controller="Reviews" asp-action="Save" class="nm-review-form">
+                <input type="hidden" name="ProductId" value="@Model.ProductId" />
+                <fieldset>
+                    <legend>@(Model.HasReviewed ? "Change your review" : "You bought this. How is it?")</legend>
+                    <div class="nm-star-pick">
+                        @for (var i = 1; i <= 5; i++)
+                        {
+                            <input type="radio" name="Rating" value="@i" id="star-@i" required checked="@(rating == i)" />
+                            <label for="star-@i" title="@i @(i == 1 ? "star" : "stars")"><i class="bi bi-star-fill"></i><span class="visually-hidden">@i @(i == 1 ? "star" : "stars")</span></label>
+                        }
+                    </div>
+                </fieldset>
+                <label class="form-label" for="review-text">Your review <span class="nm-h-note">optional</span></label>
+                <textarea id="review-text" name="Comment" class="form-control" rows="4" maxlength="@Review.MaxComment" dir="auto">@comment</textarea>
+                <button class="btn nm-btn-primary mt-3" type="submit">@(Model.HasReviewed ? "Save changes" : "Post review")</button>
+            </form>
+        }
+        else if (!User.IsInRole(Role.Admin))
+        {
+            <p class="nm-reviews-note">Only customers who bought this product can review it.
+                @if (User.Identity?.IsAuthenticated != true) { <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@(Url.Action("Details", "Products", new { id = Model.ProductId }) + "#reviews")">Log in</a> }
+            </p>
+        }
+    </div>
+</section>

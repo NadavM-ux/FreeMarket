@@ -1,0 +1,14 @@
+@model ProductCardViewModel
+@* Active discount: original price crossed out + discounted price *@
+<div class="nm-price">
+    @if (Model.DiscountActive)
+    {
+        <span class="nm-price-now">@Model.EffectivePrice.Shop()</span>
+        <del class="nm-price-old">@Model.Price.Shop()</del>
+        <span class="nm-price-off">Save @Model.DiscountPercent%</span>
+    }
+    else
+    {
+        <span class="nm-price-now">@Model.Price.Shop()</span>
+    }
+</div>

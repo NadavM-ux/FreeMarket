@@ -1,0 +1,16 @@
+@{ ViewData["Title"] = "Photo credits"; }
+<header class="nm-page-head">
+    <h1>Photo credits</h1>
+    <p>The product photos belong to the companies below, and all rights stay with them. They are used here only to show the products in a student project. The products were cut out of their white background and a soft shadow was added.</p>
+</header>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead><tr><th scope="col"><span class="visually-hidden">Photo</span></th><th scope="col">What the photo shows</th><th scope="col">Photo by</th></tr></thead>
+        <tbody>
+            @foreach (var (name, p) in Images.Photos)
+            {
+                <tr><td><img src="~/images/photos/cut/@(name).webp" width="96" height="72" alt="" loading="lazy" class="nm-credit-pic" /></td><td>@p.Shows</td><td>@p.Author</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

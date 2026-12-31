@@ -1,0 +1,45 @@
+@model ProductCardViewModel
+@{
+    var isAdmin = User.IsInRole(Role.Admin);
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var picture = new ProductPicture(Model.ImageUrl, Model.Name);
+}
+<article class="nm-card">
+    <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id" class="nm-card-img">
+        <partial name="_ProductPicture" model="picture" />
+        @if (Model.DiscountActive) { <span class="nm-card-off">Save @Model.DiscountPercent%</span> }
+        @if (!Images.HasPhoto(Model.ImageUrl)) { <span class="nm-card-note">Illustration</span> }
+    </a>
+    <div class="nm-card-body">
+        <p class="nm-card-meta">
+            <a asp-controller="Products" asp-action="Index" asp-route-categoryId="@Model.CategoryId">@Model.CategoryName</a>
+            <span class="nm-stock @(!Model.InStock ? "out" : Model.StockQuantity <= 5 ? "low" : "in")">@(!Model.InStock ? "Out of stock" : Model.StockQuantity <= 5 ? $"Only {Model.StockQuantity} left" : "In stock")</span>
+        </p>
+        <h3 class="nm-card-title">
+            <a asp-controller="Products" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+        </h3>
+        @if (Model.Reason != null) { <p class="nm-card-why">@Model.Reason</p> }
+        <div class="nm-card-foot">
+            <partial name="_Price" model="Model" />
+            <div class="nm-card-actions">
+                @if (!Model.InStock)
+                {
+                    <button class="btn nm-btn-quiet" disabled>Out of Stock</button>
+                }
+                else if (!isAdmin)
+                {
+                    <form method="post" asp-controller="Cart" asp-action="Add" class="js-add-to-cart" data-product-id="@Model.Id">
+                        <input type="hidden" name="productId" value="@Model.Id" />
+                        <input type="hidden" name="returnUrl" value="@returnUrl" />
+                        <button type="submit" class="btn nm-btn-line nm-btn-round" aria-label="Add to Cart: @Model.Name" title="Add to Cart"><i class="bi bi-cart-plus"></i></button>
+                    </form>
+                    <a class="btn nm-btn-primary" asp-controller="Checkout" asp-action="BuyNow" asp-route-productId="@Model.Id">Buy Now</a>
+                }
+                else
+                {
+                    <a class="btn nm-btn-line" asp-controller="AdminProducts" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+                }
+            </div>
+        </div>
+    </div>
+</article>

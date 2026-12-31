@@ -1,0 +1,12 @@
+@model OrderStatus
+@{
+    var css = Model switch
+    {
+        OrderStatus.Pending => "pending",
+        OrderStatus.Processing => "processing",
+        OrderStatus.Shipped => "shipped",
+        OrderStatus.Delivered => "delivered",
+        _ => "cancelled"
+    };
+}
+<span class="nm-status nm-status-@css">@Model</span>

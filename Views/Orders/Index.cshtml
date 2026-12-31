@@ -1,0 +1,31 @@
+@model List<Order>
+@{ ViewData["Title"] = "Your orders"; }
+@if (!Model.Any())
+{
+    <div class="nm-empty">
+        <h1>No orders yet</h1>
+        <p>Orders you place show up here.</p>
+        <a class="btn nm-btn-primary btn-lg" asp-controller="Products" asp-action="Index">Start shopping</a>
+    </div>
+}
+else
+{
+    <header class="nm-page-head"><h1>Your orders. <span>@Model.Count so far.</span></h1></header>
+    <div class="nm-orders">
+        @foreach (var o in Model)
+        {
+            <a class="nm-order-row" asp-action="Details" asp-route-id="@o.Id">
+                <span class="nm-order-pics">
+                    @foreach (var i in o.Items.Take(3)) { <span class="nm-order-img">@if (i.Product != null) { <partial name="_ProductPicture" model="new ProductPicture(i.Product.ImageUrl)" /> }</span> }
+                </span>
+                <span class="nm-order-what">
+                    <strong>@o.Items.First().ProductName@(o.Items.Count > 1 ? $" and {o.Items.Count - 1} more" : "")</strong>
+                    <small>Order #@o.Id &middot; @o.CreatedAt.ToString("d MMM yyyy") &middot; @o.PaymentMethod</small>
+                </span>
+                <partial name="_OrderStatus" model="o.Status" />
+                <span class="nm-order-sum-cell">@o.Total.ToString("C")</span>
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        }
+    </div>
+}

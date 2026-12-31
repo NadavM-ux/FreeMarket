@@ -1,0 +1,13 @@
+@model Order
+@* The details of one order: date, payment, address. Used by the customer's pages and by the admin's page. *@
+<dl class="nm-facts">
+    <div><dt>Placed</dt><dd>@Model.CreatedAt.ToString("d MMM yyyy, HH:mm")</dd></div>
+    <div>
+        <dt>Payment</dt>
+        <dd>@Model.PaymentMethod &middot; @Model.PaymentStatus
+            @if (Model.PaymentReference != null) { <small>@Model.PaymentReference</small> }
+        </dd>
+    </div>
+    <div><dt>Ship to</dt><dd>@Model.ShippingName<small>@Model.ShippingAddress</small></dd></div>
+    <div><dt>Checkout id</dt><dd><small class="nm-mono">@Model.CheckoutId</small></dd></div>
+</dl>

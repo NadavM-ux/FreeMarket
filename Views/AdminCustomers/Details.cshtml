@@ -1,0 +1,24 @@
+@model CustomerDetailsViewModel
+@{ ViewData["Title"] = Model.Customer.FullName; }
+<p class="nm-back"><a class="nm-more back" asp-action="Index">Customers</a></p>
+<header class="nm-page-head"><h1>@Model.Customer.FullName. <span>@Model.Orders.Count @(Model.Orders.Count == 1 ? "order" : "orders").</span></h1></header>
+<div class="nm-panel mb-4">
+    <div>@Model.Customer.Email &middot; @(Model.Customer.Phone ?? "no phone") &middot; @(Model.Customer.Address ?? "no address")</div>
+    <div class="small text-muted">Customer since @Model.Customer.CreatedAt.ToString("dd MMM yyyy")</div>
+</div>
+<h2 class="nm-shelf-title">Order history</h2>
+@if (!Model.Orders.Any())
+{
+    <p class="text-muted">This customer has not placed any orders yet.</p>
+}
+@foreach (var o in Model.Orders)
+{
+    <div class="nm-panel mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div><a asp-controller="AdminOrders" asp-action="Details" asp-route-id="@o.Id" class="fw-semibold">Order #@o.Id</a>
+                <small class="text-muted ms-2">@o.CreatedAt.ToString("dd MMM yyyy HH:mm")</small></div>
+            <partial name="_OrderStatus" model="o.Status" />
+        </div>
+        <partial name="_OrderItems" model="o" />
+    </div>
+}

@@ -1,0 +1,34 @@
+@* AI shopping assistant. The browser talks ONLY to our MVC server (/Chat/Ask), never to the AI API. *@
+<button id="chat-toggle" class="nm-chat-toggle" type="button" aria-label="Open AI shopping assistant">
+    <i class="bi bi-chat-dots"></i><span>Ask Nova</span>
+</button>
+
+<section id="chat-panel" class="nm-chat" aria-label="AI shopping assistant" hidden
+         data-ask-url="@Url.Action("Ask", "Chat")"
+         data-history-url="@Url.Action("History", "Chat")"
+         data-clear-url="@Url.Action("Clear", "Chat")"
+         data-add-url="@Url.Action("AddJson", "Cart")">
+    <header class="nm-chat-head">
+        <div>
+            <strong>Nova</strong>
+            <small>Shop assistant</small>
+        </div>
+        <div>
+            <button type="button" class="btn btn-sm btn-link nm-chat-icon" id="chat-clear" title="Clear conversation"><i class="bi bi-trash3"></i></button>
+            <button type="button" class="btn btn-sm btn-link nm-chat-icon" id="chat-close" title="Close"><i class="bi bi-x-lg"></i></button>
+        </div>
+    </header>
+    <div class="nm-chat-body" id="chat-messages" aria-live="polite">
+        <div class="nm-msg nm-msg-bot">I'm Nova. Ask about a price, the stock, or which of two products fits you.</div>
+    </div>
+    <div class="nm-chat-suggestions" id="chat-suggestions">
+        @if (User.IsInRole(Role.Customer)) { <button type="button">What goes well with my past orders?</button> }
+        <button type="button">Phone under ₪2,000 with a good battery</button>
+        <button type="button">A light mouse for gaming</button>
+        <button type="button">Compare Galaxy A37 and Galaxy A17</button>
+    </div>
+    <form class="nm-chat-input" id="chat-form" autocomplete="off">
+        <input type="text" id="chat-input" dir="auto" maxlength="500" placeholder="Ask about a product" aria-label="Your question" />
+        <button type="submit" id="chat-send" aria-label="Send"><i class="bi bi-arrow-up"></i></button>
+    </form>
+</section>

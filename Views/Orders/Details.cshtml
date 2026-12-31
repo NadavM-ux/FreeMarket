@@ -1,0 +1,18 @@
+@model Order
+@{ ViewData["Title"] = $"Order #{Model.Id}"; }
+<p class="nm-back"><a class="nm-more back" asp-action="Index">All orders</a></p>
+<header class="nm-page-head">
+    <h1>Order #@Model.Id. <span>@(Model.Status).</span></h1>
+</header>
+<div class="nm-receipt">
+    <partial name="_OrderTracker" model="Model.Status" />
+    <partial name="_OrderItems" model="Model" />
+    <partial name="_OrderFacts" model="Model" />
+    @if (Model.Status is OrderStatus.Pending or OrderStatus.Processing)
+    {
+        <form method="post" asp-action="Cancel" asp-route-id="@Model.Id" class="nm-receipt-actions"
+              data-confirm="Cancel order #@Model.Id? You get a full refund and the items return to stock.">
+            <button type="submit" class="btn nm-btn-danger">Cancel order and refund</button>
+        </form>
+    }
+</div>

@@ -1,0 +1,21 @@
+@model Order
+@inject EmailSender Mail
+@{ ViewData["Title"] = "Order confirmed"; }
+<header class="nm-page-head center">
+    <svg class="nm-done" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" pathLength="1" /><path d="M15 24.5l6.2 6.2L33.5 18" pathLength="1" /></svg>
+    <h1>Thank you. <span>Order #@Model.Id is confirmed.</span></h1>
+    @if (User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value is { } email && Mail.WillSendTo(email))
+    {
+        <p>We are sending a confirmation to @email.</p>
+    }
+    <p>Refreshing this page will not charge you again.</p>
+</header>
+<div class="nm-receipt">
+    <partial name="_OrderTracker" model="Model.Status" />
+    <partial name="_OrderItems" model="Model" />
+    <partial name="_OrderFacts" model="Model" />
+    <div class="nm-receipt-actions">
+        <a class="btn nm-btn-primary" asp-controller="Orders" asp-action="Details" asp-route-id="@Model.Id">View order</a>
+        <a class="btn nm-btn-quiet" asp-controller="Products" asp-action="Index">Continue shopping</a>
+    </div>
+</div>

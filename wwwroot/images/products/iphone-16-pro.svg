@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7d3"/><stop offset="1" stop-color="#0f9d8a"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f9d8a"/><stop offset="1" stop-color="#6ee7d3"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="680" cy="90" r="150" fill="#ffffff" opacity="0.12"/>
+  <circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.10"/>
+  <ellipse cx="400" cy="430" rx="230" ry="22" fill="#000" opacity="0.12"/>
+  <rect x="320" y="90" width="160" height="310" rx="30" fill="#1b1d29"/><rect x="332" y="104" width="136" height="282" rx="22" fill="url(#scr)"/><rect x="375" y="112" width="50" height="12" rx="6" fill="#1b1d29"/>
+  <rect x="0" y="470" width="800" height="130" fill="#ffffff" opacity="0.92"/>
+  <text x="400" y="525" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="700" fill="#1b1d29" text-anchor="middle">Apple iPhone 16 Pro 256 GB</text>
+  <text x="400" y="565" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#6b7084" text-anchor="middle" letter-spacing="3">SMARTPHONES</text>
+</svg>

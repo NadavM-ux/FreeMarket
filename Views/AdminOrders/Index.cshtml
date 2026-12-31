@@ -1,0 +1,36 @@
+@model OrderListViewModel
+@{
+    ViewData["Title"] = "Orders";
+    var statuses = Enum.GetValues<OrderStatus>();
+}
+<header class="nm-page-head with-action">
+    <h1>Orders. <span>@Model.Orders.Count shown.</span></h1>
+</header>
+<ul class="nav nav-pills mb-3">
+    <li class="nav-item"><a class="nav-link @(Model.StatusFilter == null ? "active" : "")" asp-action="Index">All</a></li>
+    @foreach (var s in statuses)
+    {
+        <li class="nav-item"><a class="nav-link @(Model.StatusFilter == s ? "active" : "")" asp-action="Index" asp-route-status="@s">@s</a></li>
+    }
+</ul>
+<div class="table-responsive nm-panel">
+    <table class="table nm-table align-middle mb-0">
+        <thead><tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th class="text-end">Total</th><th>Payment</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var o in Model.Orders)
+            {
+                <tr>
+                    <td>#@o.Id</td>
+                    <td>@o.CreatedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td><a asp-controller="AdminCustomers" asp-action="Details" asp-route-id="@o.UserId">@o.User?.FullName</a></td>
+                    <td>@o.Items.Sum(i => i.Quantity)</td>
+                    <td class="text-end">@o.Total.ToString("C")</td>
+                    <td>@o.PaymentMethod <small class="text-muted d-block">@o.PaymentStatus</small></td>
+                    <td><partial name="_OrderStatus" model="o.Status" /></td>
+                    <td class="text-end"><a class="btn btn-sm nm-btn-quiet" asp-action="Details" asp-route-id="@o.Id">Manage</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (!Model.Orders.Any()) { <p class="text-muted p-3 mb-0">No orders with this status.</p> }
+</div>

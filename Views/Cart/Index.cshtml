@@ -1,0 +1,72 @@
+@model CartViewModel
+@{ ViewData["Title"] = "Your cart"; }
+
+@if (!Model.Lines.Any())
+{
+    <div class="nm-empty">
+        <h1>Your cart is empty</h1>
+        <p>Products you add show up here.</p>
+        <a class="btn nm-btn-primary btn-lg" asp-controller="Products" asp-action="Index">Start shopping</a>
+    </div>
+}
+else
+{
+    <header class="nm-page-head center">
+        <h1>Your cart total is <strong class="js-cart-total">@Model.Total.ToString("C")</strong>.</h1>
+        <p>Free delivery. Pay by card or PayPal.</p>
+    </header>
+
+    <div id="cart-error" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="nm-bag-lines" id="cart-lines">
+        @foreach (var l in Model.Lines)
+        {
+            <article class="nm-bag-line" data-product-id="@l.ProductId">
+                <a class="nm-bag-img" asp-controller="Products" asp-action="Details" asp-route-id="@l.ProductId" tabindex="-1" aria-hidden="true">
+                    <partial name="_ProductPicture" model="new ProductPicture(l.ImageUrl)" />
+                </a>
+                <div class="nm-bag-main">
+                    <h2><a asp-controller="Products" asp-action="Details" asp-route-id="@l.ProductId">@l.Name</a></h2>
+                    <p>
+                        Unit price @l.UnitPrice.ToString("C")
+                        @if (l.DiscountPercent != null) { <del>@l.OriginalUnitPrice.ToString("C")</del> }
+                    </p>
+                    @if (l.DiscountPercent != null)
+                    {
+                        <p class="nm-tag">Discount: -@l.DiscountPercent% (@l.DiscountPerUnit.ToString("C") off each)</p>
+                    }
+                    <p class="nm-problem js-line-problem">@l.Problem</p>
+                </div>
+                <form method="post" asp-action="Update" class="nm-qty js-qty">
+                    <input type="hidden" name="productId" value="@l.ProductId" />
+                    <button type="button" class="js-dec" aria-label="Decrease quantity">&minus;</button>
+                    <input type="number" name="quantity" value="@l.Quantity" min="1" max="@Math.Max(1, l.StockQuantity)" aria-label="Quantity" />
+                    <button type="button" class="js-inc" aria-label="Increase quantity">+</button>
+                    <noscript><button type="submit">Update</button></noscript>
+                </form>
+                <div class="nm-bag-end">
+                    <strong class="js-line-total">@l.LineTotal.ToString("C")</strong>
+                    <form method="post" asp-action="Remove">
+                        <input type="hidden" name="productId" value="@l.ProductId" />
+                        <button type="submit" class="nm-more">Remove</button>
+                    </form>
+                </div>
+            </article>
+        }
+    </div>
+
+    <div class="nm-bag-sum">
+        <dl>
+            <div><dt>Subtotal</dt><dd id="cart-subtotal">@Model.Subtotal.ToString("C")</dd></div>
+            <div><dt>Discounts</dt><dd id="cart-discount">-@Model.TotalDiscount.ToString("C")</dd></div>
+            <div><dt>Delivery</dt><dd>Free</dd></div>
+            <div class="total"><dt>Total</dt><dd id="cart-total" class="js-cart-total">@Model.Total.ToString("C")</dd></div>
+        </dl>
+        <a class="btn nm-btn-primary btn-lg" asp-controller="Checkout" asp-action="Index">Check Out</a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <p>You log in before paying. Your cart is kept.</p>
+        }
+    </div>
+}
+@section Scripts { <script src="~/js/cart.js" asp-append-version="true"></script> }
